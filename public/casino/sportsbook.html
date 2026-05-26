@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Esnaf Casino - Sportsbook</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="./sportsbook.css" />
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand"><img src="./assets/esnaf-casino-logo.png" alt="Esnaf Casino" /></div>
+    <nav class="nav">
+      <a href="./casino.html">🏠 Lobi</a>
+      <a class="active" href="./sportsbook.html">⚽ Sportsbook</a>
+      <a href="./casino.html#deposit">💳 Para Yatır <small>Talep</small></a>
+      <a href="./casino.html#withdraw">🏦 Para Çek</a>
+      <a href="./casino.html#history">📜 İşlem Geçmişi</a>
+      <button id="logoutBtn">🚪 Çıkış Yap</button>
+    </nav>
+    <div class="side-scene"><b>Spor lobisi</b><span>Canlı oranlar, modern kupon, Esnaf Casino altyapısı.</span></div>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <div class="top-left">
+        <h2>Sportsbook</h2>
+        <p>Gerçek oran datası ile maç seç, kupon oluştur.</p>
+      </div>
+      <div class="userbox">
+        <button class="secondary small-btn" id="refreshOddsBtn">Oranları Yenile</button>
+        <div class="balance" id="topBalance">0.00 EUR</div>
+        <div class="profile-mini" id="profileStatus">Sports</div>
+      </div>
+    </div>
+
+    <div class="sports-shell">
+      <section class="sports-left card">
+        <div class="search-box">
+          <input id="sportsSearch" placeholder="Maç, lig veya takım ara..." />
+        </div>
+        <h3>Sporlar / Ligler</h3>
+        <div id="leagueList" class="league-list">
+          <div class="muted">Ligler yükleniyor...</div>
+        </div>
+      </section>
+
+      <section class="sports-center">
+        <div class="market-strip card">
+          <div>
+            <span class="market-kicker">Canlı Odds</span>
+            <h3>Maç Sonucu 1X2 / H2H</h3>
+          </div>
+          <div class="live-pill"><span></span> LIVE DATA</div>
+        </div>
+
+        <div class="table-card card">
+          <div class="odds-header">
+            <div>Etkinlik</div>
+            <div>Maç Sonucu / H2H</div>
+          </div>
+          <div id="sportsEvents" class="events-list">
+            <div class="loading">Oranlar yükleniyor...</div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="sports-right">
+        <section class="card live-card">
+          <div class="panel-title">CANLI BİLGİ <b id="liveCount">0</b></div>
+          <div id="liveInfo" class="live-info">
+            <strong>Canlı maç seçilmedi</strong>
+            <span>Bir etkinliğe tıklayınca burada özet görünür.</span>
+          </div>
+          <div class="mini-field">
+            <div class="field-line"></div>
+            <div class="ball b1"></div>
+            <div class="ball b2"></div>
+            <div class="ball b3"></div>
+          </div>
+        </section>
+
+        <section class="card slip-card">
+          <div class="slip-head">
+            <h3>BAHİS KUPONU</h3>
+            <button id="clearSlipBtn" class="ghost-btn">Temizle</button>
+          </div>
+          <div id="betSlip" class="bet-slip">
+            <div class="empty-slip">
+              <b>Bahis kuponu boş.</b>
+              <span>Bahis yapabilmek için etkinlik seçiniz.</span>
+            </div>
+          </div>
+          <div class="stake-area">
+            <label>Bahis Tutarı</label>
+            <input id="stakeInput" type="number" min="1" value="100" />
+            <div class="quick-stakes">
+              <button data-stake="10">€10</button>
+              <button data-stake="25">€25</button>
+              <button data-stake="50">€50</button>
+              <button data-stake="100">€100</button>
+            </div>
+            <div class="slip-summary">
+              <span>Toplam Oran</span><b id="totalOdds">0.00</b>
+            </div>
+            <div class="slip-summary">
+              <span>Potansiyel Kazanç</span><b id="potentialWin">0.00 EUR</b>
+            </div>
+            <button id="placeBetBtn" class="primary place-btn">Bahis Yap</button>
+            <div id="betMessage" class="bet-message"></div>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </main>
+</div>
+
+<script src="./js/storage.js"></script>
+<script src="./js/sportsbook.js?v=999"></script>
+</body>
+</html>

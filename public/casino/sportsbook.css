@@ -1,0 +1,89 @@
+:root{
+  --bg:#07090d;--panel:#121a24;--panel2:#0b1017;--soft:#182332;--line:#263446;
+  --text:#f4f0e7;--muted:#97a4b4;--gold:#e7a936;--gold2:#ffd66b;--green:#32d48f;
+  --red:#ff5d73;--blue:#45a3ff;
+}
+*{box-sizing:border-box;font-family:Inter,Segoe UI,Arial,sans-serif}
+body{margin:0;min-height:100vh;background:#07090d;color:var(--text)}
+button{border:0;border-radius:13px;padding:11px 15px;font-weight:950;cursor:pointer}
+input,select{width:100%;padding:13px;border-radius:13px;border:1px solid var(--line);background:#080d13;color:var(--text);outline:none}
+label{display:block;margin:12px 0 6px;color:#c8d0da;font-size:13px;font-weight:800}
+.app{display:grid;grid-template-columns:280px 1fr;min-height:100vh}
+.sidebar{position:sticky;top:0;height:100vh;background:linear-gradient(180deg,#0d131b,#07090d);border-right:1px solid rgba(232,169,54,.16);padding:18px;overflow:hidden}
+.sidebar:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 20% 20%,rgba(232,169,54,.14),transparent 34%);pointer-events:none}
+.brand{position:relative;display:flex;align-items:center;margin-bottom:28px}
+.brand img{height:48px;max-width:210px;object-fit:contain;filter:drop-shadow(0 12px 20px rgba(0,0,0,.5))}
+.nav{position:relative;display:grid;gap:8px}
+.nav a,.nav button{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--muted);background:transparent;text-align:left;padding:13px 14px;border-radius:14px}
+.nav a.active,.nav a:hover,.nav button:hover{background:rgba(255,255,255,.06);color:#fff}
+.nav small{margin-left:auto;color:var(--gold2)}
+.side-scene{position:absolute;left:18px;right:18px;bottom:18px;height:210px;border:1px solid rgba(232,169,54,.18);border-radius:24px;background:linear-gradient(160deg,rgba(232,169,54,.16),rgba(18,26,36,.8)),radial-gradient(circle at 18% 78%,rgba(255,214,107,.12),transparent 28%);padding:18px;display:flex;flex-direction:column;justify-content:end;overflow:hidden}
+.side-scene:before{content:"ESNAF\A SPOR\A KUPONU";white-space:pre;position:absolute;top:16px;left:18px;color:rgba(255,214,107,.22);font-family:Georgia,serif;font-size:26px;font-weight:900;line-height:1.35}
+.side-scene:after{content:"⚽  🐝";position:absolute;right:18px;bottom:18px;font-size:34px;opacity:.55}
+.side-scene b{position:relative;font-family:Georgia,serif;color:var(--gold2);font-size:20px}
+.side-scene span{position:relative;color:var(--muted);font-size:13px;margin-top:6px}
+.main{padding:22px;max-width:1500px;width:100%;margin:0 auto}
+.topbar{height:64px;display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.top-left h2{margin:0;font-size:25px}.top-left p{margin:4px 0 0;color:var(--muted)}
+.userbox{display:flex;align-items:center;gap:12px}
+.balance{background:linear-gradient(135deg,rgba(50,212,143,.16),rgba(18,26,36,.9));border:1px solid rgba(50,212,143,.32);padding:11px 15px;border-radius:999px;color:#91ffc7;font-weight:950}
+.profile-mini{background:#111923;border:1px solid var(--line);border-radius:999px;padding:8px 12px;color:#d7dee8}
+.card{background:linear-gradient(180deg,rgba(20,29,40,.96),rgba(12,17,25,.96));border:1px solid rgba(255,255,255,.08);border-radius:22px;padding:18px;box-shadow:0 20px 55px rgba(0,0,0,.22)}
+.primary{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#111}
+.secondary{background:#1a2431;color:#fff;border:1px solid var(--line)}
+.small-btn{padding:10px 14px}
+.muted{color:var(--muted);line-height:1.55}
+.sports-shell{display:grid;grid-template-columns:250px minmax(520px,1fr) 330px;gap:16px;align-items:start}
+.sports-left{position:sticky;top:22px}
+.search-box{margin-bottom:14px}
+.sports-left h3{margin:8px 0 12px;font-size:16px}
+.league-list{display:grid;gap:8px;max-height:calc(100vh - 220px);overflow:auto;padding-right:4px}
+.league-item{display:flex;justify-content:space-between;align-items:center;padding:12px 12px;border:1px solid rgba(255,255,255,.08);background:#0d141d;border-radius:14px;color:#d7dee8;cursor:pointer}
+.league-item:hover,.league-item.active{border-color:rgba(255,214,107,.45);background:rgba(232,169,54,.10);color:#fff}
+.league-item span{font-weight:900}.league-item small{color:var(--gold2)}
+.market-strip{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.market-kicker{font-size:12px;color:var(--gold2);font-weight:950;text-transform:uppercase}.market-strip h3{margin:4px 0 0}
+.live-pill{display:flex;align-items:center;gap:8px;border:1px solid rgba(50,212,143,.35);color:#91ffc7;background:rgba(50,212,143,.10);padding:9px 12px;border-radius:999px;font-size:12px;font-weight:950}
+.live-pill span{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green)}
+.table-card{padding:0;overflow:hidden}
+.odds-header{display:grid;grid-template-columns:1.3fr 1fr;background:#1a2431;color:#c8d0da;border-bottom:1px solid var(--line);font-size:13px;font-weight:950}
+.odds-header div{padding:14px 16px}
+.events-list{display:grid}
+.loading,.empty-events,.error-box{padding:24px;color:var(--muted)}
+.error-box{color:#ff9dac}
+.event-row{display:grid;grid-template-columns:1.3fr 1fr;border-bottom:1px solid rgba(255,255,255,.07);transition:.15s;background:rgba(255,255,255,.01)}
+.event-row:hover{background:rgba(255,255,255,.04)}
+.event-meta{padding:16px;cursor:pointer}
+.league-name{font-size:12px;color:var(--gold2);font-weight:950;margin-bottom:8px}
+.teams{font-size:16px;font-weight:950;color:#fff;margin-bottom:5px}
+.time{font-size:12px;color:var(--muted)}
+.odds-grid{display:grid;grid-template-columns:repeat(3,minmax(80px,1fr));gap:8px;padding:14px;align-items:center}
+.odd-btn{background:#121b27;border:1px solid var(--line);color:#fff;border-radius:12px;padding:10px;display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:48px}
+.odd-btn:hover,.odd-btn.selected{border-color:var(--gold);background:rgba(232,169,54,.14)}
+.odd-btn span{font-size:12px;color:#d7dee8;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.odd-btn strong{color:var(--gold2);font-size:15px}
+.sports-right{position:sticky;top:22px;display:grid;gap:16px}
+.panel-title{display:flex;justify-content:space-between;font-weight:950;color:#fff}
+.panel-title b{background:#f01824;color:white;border-radius:5px;padding:2px 8px}
+.live-info{margin:14px 0;color:#d7dee8;display:grid;gap:5px}.live-info span{color:var(--muted);font-size:13px}
+.mini-field{position:relative;height:150px;border-radius:16px;overflow:hidden;background:linear-gradient(115deg,#0d7c24 0 42%,#62a968 42% 52%,#0d7c24 52%);border:1px solid rgba(255,255,255,.14)}
+.field-line{position:absolute;inset:0;border-left:1px solid rgba(255,255,255,.55);left:50%}
+.ball{position:absolute;width:16px;height:16px;border-radius:50%;background:#f6f6f6;box-shadow:0 0 0 10px rgba(255,255,255,.08)}
+.b1{top:45%;left:42%}.b2{top:36%;left:58%;background:#a2602d}.b3{top:58%;left:64%;background:#8d4b2b}
+.slip-card{padding:0;overflow:hidden}
+.slip-head{height:48px;background:#1a2431;border-bottom:2px solid var(--gold);display:flex;align-items:center;justify-content:space-between;padding:0 14px}
+.slip-head h3{margin:0;font-size:14px}.ghost-btn{background:#111923;border:1px solid var(--line);color:#fff;padding:8px 10px;border-radius:10px}
+.bet-slip{min-height:205px;padding:14px;border-bottom:1px solid var(--line)}
+.empty-slip{height:170px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;color:#d7dee8;gap:8px}
+.empty-slip span{color:var(--muted);font-size:13px}
+.bet-item{border:1px solid var(--line);border-radius:14px;background:#0d141d;padding:12px;margin-bottom:10px}
+.bet-top{display:flex;justify-content:space-between;gap:10px}.bet-teams{font-weight:950}.remove-btn{background:transparent;color:#ff9dac;padding:2px 6px}
+.bet-selection{margin-top:8px;color:var(--muted);font-size:13px}.bet-selection b{color:var(--gold2)}
+.stake-area{padding:14px}
+.quick-stakes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
+.quick-stakes button{background:#1a2431;color:#fff;border:1px solid var(--line);padding:9px;border-radius:10px}
+.slip-summary{display:flex;justify-content:space-between;align-items:center;margin:10px 0;color:var(--muted)}
+.slip-summary b{color:var(--gold2);font-size:18px}.place-btn{width:100%;margin-top:10px}
+.bet-message{margin-top:10px;font-size:13px;color:#ff9dac}.bet-message.ok{color:#91ffc7}
+@media(max-width:1200px){.sports-shell{grid-template-columns:220px 1fr}.sports-right{grid-column:1/-1;position:relative;top:auto;grid-template-columns:1fr 1fr}.sports-left{position:relative;top:auto}}
+@media(max-width:850px){.app{grid-template-columns:1fr}.sidebar{height:auto;position:relative}.side-scene{display:none}.topbar{height:auto;align-items:flex-start;flex-direction:column;gap:12px}.sports-shell{grid-template-columns:1fr}.sports-right{grid-template-columns:1fr}.event-row{grid-template-columns:1fr}.odds-grid{grid-template-columns:1fr}.odds-header{display:none}}

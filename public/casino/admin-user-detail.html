@@ -1,0 +1,135 @@
+<!DOCTYPE html><html lang="tr"><head><meta charset="UTF-8"/><title>Esnaf Casino - Üye Profili</title><meta name="viewport" content="width=device-width,initial-scale=1.0"/><style>
+:root{
+  --bg:#0f1722; --panel:#172231; --panel2:#111a26; --line:#263649;
+  --text:#e9eef7; --muted:#93a4b8; --brand:#f5b642; --brand2:#ffd36a;
+  --green:#33d69f; --red:#ff5c7a; --blue:#58a6ff;
+}
+*{box-sizing:border-box;font-family:Inter,Arial,sans-serif}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--text)}
+a{text-decoration:none;color:inherit}
+button{border:0;border-radius:10px;padding:10px 14px;font-weight:800;cursor:pointer}
+input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#0b111b;color:var(--text);outline:none}
+textarea{min-height:72px;resize:vertical}
+label{display:block;margin:12px 0 6px;color:var(--muted);font-size:13px;font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:700}
+.app{display:grid;grid-template-columns:260px 1fr;min-height:100vh}
+.sidebar{background:#0b111b;border-right:1px solid var(--line);padding:18px;position:sticky;top:0;height:100vh}
+.brand{display:flex;gap:12px;align-items:center;margin-bottom:24px}
+.logo{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--brand),#ff7b00);display:grid;place-items:center;color:#111;font-weight:900}
+.brand strong{display:block;font-size:19px}.brand span{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.nav{display:grid;gap:8px}.nav a{padding:12px 14px;border-radius:12px;color:var(--muted);font-weight:800}
+.nav a:hover,.nav a.active{background:#172231;color:#fff}
+.main{padding:24px;max-width:1500px;width:100%;margin:0 auto}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
+.topbar h1{margin:0;font-size:28px}.topbar p{margin:6px 0 0;color:var(--muted)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 16px 40px rgba(0,0,0,.18)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+.grid5{grid-template-columns:repeat(5,1fr)}
+.metric span{color:var(--muted);font-size:12px;font-weight:800}.metric strong{display:block;margin-top:8px;font-size:24px;color:var(--brand2)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.section{margin-top:18px}
+.primary{background:var(--brand);color:#111}.secondary{background:#202c3d;color:#fff;border:1px solid var(--line)}.success{background:rgba(51,214,159,.14);color:var(--green);border:1px solid rgba(51,214,159,.35)}.danger{background:rgba(255,92,122,.13);color:var(--red);border:1px solid rgba(255,92,122,.35)}
+.muted{color:var(--muted)}.pending{color:var(--brand2)}.approved,.positive{color:var(--green)}.rejected,.negative{color:var(--red)}
+.actions{display:flex;gap:8px;flex-wrap:wrap}.filters{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end;margin-bottom:16px}
+.message{margin-top:12px;padding:12px;border-radius:12px;display:none}.message.ok{display:block;background:rgba(51,214,159,.12);border:1px solid rgba(51,214,159,.35);color:var(--green)}.message.err{display:block;background:rgba(255,92,122,.12);border:1px solid rgba(255,92,122,.35);color:var(--red)}
+.badge{display:inline-flex;padding:5px 9px;border-radius:999px;background:#0b111b;border:1px solid var(--line);font-size:12px;font-weight:900}
+@media(max-width:1000px){.app{grid-template-columns:1fr}.sidebar{position:relative;height:auto}.grid,.grid5,.row2,.filters{grid-template-columns:1fr}.topbar{align-items:flex-start;flex-direction:column;gap:10px}}
+</style></head><body><script src="./js/admin-auth.js"></script><div class="app"><script src="./js/storage.js"></script><script>
+const ADMIN_ID="admin_owner_demo";
+function fmt(a,c="EUR"){return Number(a||0).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" "+c}
+function userName(u){return u?`${u.firstName||""} ${u.lastName||""}`.trim():"Kullanıcı bulunamadı"}
+function show(el,type,text){el.className=`message ${type}`;el.textContent=text}
+function statusCls(s){return s==="approved"?"approved":s==="rejected"?"rejected":"pending"}
+function safe(v){return String(v??"-").replace(/[<>&"]/g,m=>({"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[m]))}
+function fetchApi(path){return apiGetSync(path)}
+function postApi(path,body){return apiPostSync(path,body)}
+function nav(active){return `
+<div class="sidebar">
+  <a class="brand" href="./admin.html"><img src="./assets/esnaf-casino-logo.png" alt="Esnaf Casino" style="height:48px;max-width:210px;object-fit:contain;"></a>
+  <nav class="nav">
+    <a class="${active==='dashboard'?'active':''}" href="./admin.html">Dashboard</a>
+    <a class="${active==='deposits'?'active':''}" href="./admin-deposits.html">Yatırım Onayları</a>
+    <a class="${active==='withdrawals'?'active':''}" href="./admin-withdrawals.html">Çekim Onayları</a>
+    <a class="${active==='users'?'active':''}" href="./admin-users.html">Üyeler</a>
+    <a class="${active==='transactions'?'active':''}" href="./admin-transactions.html">Oyun / Wallet Geçmişi</a>
+  </nav>
+</div>`}
+document.write(nav("users"));
+</script><main class="main">
+<div class="topbar"><div><h1>Üye Profili</h1><p>Üyelik bilgileri, server wallet bakiyesi, yatırımlar, çekimler ve oyun hareketleri.</p></div><a class="secondary" style="padding:10px 14px;border-radius:10px" href="./admin-users.html">Üyelere Dön</a></div>
+<div id="profile"></div>
+<div class="row2 section">
+ <section class="card"><h2>Manuel Bakiye Ekle</h2><label>Tutar</label><input id="amount" type="number" min="1"><label>Açıklama</label><textarea id="reason"></textarea><button class="primary" style="width:100%;margin-top:12px" onclick="manual()">Bakiyeye Ekle</button><div id="msg" class="message"></div><p class="muted" style="margin-top:12px">Bu işlem backend wallet'a yazılır. Endpoint yoksa sonraki adımda index.ts'e ekleyeceğiz.</p></section>
+ <section class="card"><h2>Hesap Bilgileri</h2><div id="account"></div></section>
+</div>
+<section class="card section"><h2>Yatırımlar</h2><table><thead><tr><th>Tarih</th><th>Yöntem</th><th>Tutar</th><th>Durum</th><th>ID</th></tr></thead><tbody id="deps"></tbody></table></section>
+<section class="card section"><h2>Çekimler</h2><table><thead><tr><th>Tarih</th><th>Yöntem</th><th>Tutar</th><th>Hedef</th><th>Durum</th><th>ID</th></tr></thead><tbody id="wds"></tbody></table></section>
+<section class="card section"><h2>Wallet / Oyun Geçmişi</h2><table><thead><tr><th>Tarih</th><th>Type</th><th>Tutar</th><th>Balance After</th><th>Source</th><th>Reference</th></tr></thead><tbody id="tx"></tbody></table></section>
+</main></div><script>
+const userId=new URLSearchParams(location.search).get("userId");
+let state={user:null,wallet:null,deposits:[],withdrawals:[],journal:[]};
+
+function loadData(){
+ try{
+  const usersData=fetchApi("/api/admin/users");
+  state.user=(usersData.users||[]).find(u=>u.userId===userId)||null;
+  if(!state.user) return;
+  try{
+    const walletData=fetchApi(`/api/wallet/player/${encodeURIComponent(userId)}?currency=${encodeURIComponent(state.user.currency||"EUR")}`);
+    state.wallet=walletData;
+  }catch(e){console.warn("wallet_fetch_failed",e); state.wallet=null;}
+  try{
+    const depData=fetchApi("/api/admin/deposits");
+    state.deposits=(depData.deposits||[]).filter(d=>d.userId===userId);
+  }catch(e){console.warn("deposits_fetch_failed",e); state.deposits=[];}
+  try{
+    const wdData=fetchApi("/api/admin/withdrawals");
+    state.withdrawals=(wdData.withdrawals||[]).filter(w=>w.userId===userId);
+  }catch(e){console.warn("withdrawals_fetch_failed",e); state.withdrawals=[];}
+  try{
+    const journalData=fetchApi("/internal/journal?limit=500");
+    state.journal=(journalData.entries||[]).filter(t=>t.playerId===userId||t.userId===userId||t.meta?.playerId===userId||t.meta?.userId===userId);
+  }catch(e){console.warn("journal_fetch_failed",e); state.journal=[];}
+ }catch(e){
+  document.getElementById("profile").innerHTML=`<section class="card"><h2>Backend verisi alınamadı</h2><p class="muted">${safe(e.message)}</p></section>`;
+ }
+}
+
+function journalType(t){return t.type||t.eventType||t.kind||"-"}
+function journalAmount(t){return t.amount??t.meta?.amount??t.details?.amount??0}
+function journalBalance(t){return t.balanceAfter??t.meta?.balanceAfter??t.details?.balanceAfter??"-"}
+function journalSource(t){return t.source||t.meta?.source||"-"}
+function journalRef(t){return t.referenceId||t.roundId||t.transactionId||t.id||t.meta?.referenceId||"-"}
+
+function manual(){
+ const msg=document.getElementById("msg");
+ const amount=Number(document.getElementById("amount").value);
+ const reason=document.getElementById("reason").value.trim();
+ try{
+  if(!state.user)throw new Error("Kullanıcı bulunamadı.");
+  if(!amount||amount<=0)throw new Error("Geçerli tutar gir.");
+  if(!reason)throw new Error("Açıklama gir.");
+  const data=postApi(`/api/admin/users/${encodeURIComponent(userId)}/manual-credit`,{amount,reason,adminId:ADMIN_ID,currency:state.user.currency||"EUR"});
+  document.getElementById("amount").value="";
+  document.getElementById("reason").value="";
+  show(msg,"ok",`Bakiye backend wallet'a eklendi. Yeni bakiye: ${fmt(data.balance,state.user.currency||"EUR")}`);
+  render();
+ }catch(e){
+  show(msg,"err",e.message + " — Eğer endpoint bulunamadıysa index.ts'e manuel bakiye endpointi eklememiz gerekiyor.");
+ }
+}
+
+function render(){
+ loadData();
+ const u=state.user;
+ if(!u){document.getElementById("profile").innerHTML=`<section class="card"><h2>Kullanıcı bulunamadı</h2></section>`;return}
+ const balance=state.wallet?.balance??u.balance??0;
+ document.getElementById("profile").innerHTML=`<div class="grid"><div class="card metric"><span>Ad Soyad</span><strong>${safe(userName(u))}</strong></div><div class="card metric"><span>Server Bakiye</span><strong>${fmt(balance,u.currency)}</strong></div><div class="card metric"><span>Status</span><strong>${safe(u.status)}</strong></div><div class="card metric"><span>User ID</span><strong style="font-size:15px">${safe(u.userId)}</strong></div></div>`;
+ document.getElementById("account").innerHTML=`<p><b>Email:</b> ${safe(u.email)}</p><p><b>Telefon:</b> ${safe(u.phone||"-")}</p><p><b>Doğum:</b> ${safe(u.birthDate||"-")}</p><p><b>Cinsiyet:</b> ${safe(u.gender||"-")}</p><p><b>Ülke:</b> ${safe(u.country||"-")}</p><p><b>Adres:</b> ${safe(u.address||"-")}</p><p><b>Login ID:</b> ${safe(u.loginId)}</p><p><b>Son Giriş:</b> ${u.lastLoginAt?new Date(u.lastLoginAt).toLocaleString("tr-TR"):"-"}</p><p><b>IP:</b> <span class="muted">${safe(u.lastIp||"Backend'de IP alanı yok")}</span></p>`;
+ document.getElementById("deps").innerHTML=state.deposits.sort((a,b)=>new Date(b.createdAt)-new Date(a.createdAt)).map(d=>`<tr><td>${new Date(d.createdAt).toLocaleString("tr-TR")}</td><td>${safe(d.method)}</td><td>${fmt(d.amount,d.currency)}</td><td class="${statusCls(d.status)}">${safe(d.status)}</td><td>${safe(d.depositId)}</td></tr>`).join("")||`<tr><td colspan="5" class="muted">Yatırım yok.</td></tr>`;
+ document.getElementById("wds").innerHTML=state.withdrawals.sort((a,b)=>new Date(b.createdAt)-new Date(a.createdAt)).map(w=>`<tr><td>${new Date(w.createdAt).toLocaleString("tr-TR")}</td><td>${safe(w.method)}</td><td>${fmt(w.amount,w.currency)}</td><td>${safe(w.target)}</td><td class="${statusCls(w.status)}">${safe(w.status)}</td><td>${safe(w.withdrawalId)}</td></tr>`).join("")||`<tr><td colspan="6" class="muted">Çekim yok.</td></tr>`;
+ document.getElementById("tx").innerHTML=state.journal.sort((a,b)=>new Date(b.createdAt)-new Date(a.createdAt)).map(t=>`<tr><td>${t.createdAt?new Date(t.createdAt).toLocaleString("tr-TR"):"-"}</td><td><b>${safe(journalType(t))}</b></td><td class="${Number(journalAmount(t))<0?'negative':'positive'}">${fmt(journalAmount(t),u.currency||"EUR")}</td><td>${typeof journalBalance(t)==="number"?fmt(journalBalance(t),u.currency||"EUR"):safe(journalBalance(t))}</td><td>${safe(journalSource(t))}</td><td>${safe(journalRef(t))}</td></tr>`).join("")||`<tr><td colspan="6" class="muted">Hareket yok.</td></tr>`;
+}
+render();
+</script></body></html>

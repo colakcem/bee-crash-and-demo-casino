@@ -1,0 +1,933 @@
+{
+  "version": 1,
+  "accounts": [
+    {
+      "playerId": "undefined",
+      "balance": 778.0820000000001,
+      "currency": "EUR"
+    },
+    {
+      "playerId": "test-player-1",
+      "balance": 1251.406,
+      "currency": "EUR"
+    },
+    {
+      "playerId": "caeadeba-00f7-4925-aafb-ddb67e447426",
+      "balance": 1000,
+      "currency": "EUR"
+    },
+    {
+      "playerId": "edb7d3f2-9802-4f6f-82ec-1c1577560cf6",
+      "balance": 995,
+      "currency": "EUR"
+    },
+    {
+      "playerId": "ae182fa4-f83c-4c4f-8610-435d0f431a92",
+      "balance": 1760.7021499999998,
+      "currency": "EUR"
+    },
+    {
+      "playerId": "f35c795a-bb4c-4461-8186-d72b5ee95396",
+      "balance": 1151.2179999999998,
+      "currency": "EUR"
+    },
+    {
+      "playerId": "casino_admin",
+      "balance": 1000,
+      "currency": "EUR"
+    },
+    {
+      "playerId": "usr_test_1",
+      "balance": 1000,
+      "currency": "EUR"
+    },
+    {
+      "playerId": "usr_1778006145550_48614",
+      "balance": 1187.209,
+      "currency": "EUR"
+    },
+    {
+      "playerId": "usr_1778517277006_76795",
+      "balance": 0,
+      "currency": "EUR"
+    },
+    {
+      "playerId": "usr_1778518069112_31753",
+      "balance": 1545.584,
+      "currency": "EUR"
+    },
+    {
+      "playerId": "usr_1778789467557_8b6cfe52",
+      "balance": 938.895,
+      "currency": "EUR"
+    },
+    {
+      "playerId": "usr_1778793576790_5fbea080",
+      "balance": 1000,
+      "currency": "EUR"
+    },
+    {
+      "playerId": "usr_1778794056084_9f5b24a6",
+      "balance": 1000,
+      "currency": "EUR"
+    },
+    {
+      "playerId": "usr_1778794147586_a2160a90",
+      "balance": 1000,
+      "currency": "EUR"
+    },
+    {
+      "playerId": "usr_1778794249366_8e069f14",
+      "balance": 574.25,
+      "currency": "EUR"
+    },
+    {
+      "playerId": "034d7494-c8dd-445e-8232-b314fcff8bc0",
+      "balance": 0,
+      "currency": "EUR"
+    },
+    {
+      "playerId": "usr_1778887200686_07d9191b",
+      "balance": 682.6025,
+      "currency": "EUR"
+    },
+    {
+      "playerId": "d6ccbeae-fe86-45fa-8f86-e350adf51c31",
+      "balance": 0,
+      "currency": "EUR"
+    },
+    {
+      "playerId": "usr_1778930138885_bf9339c5",
+      "balance": 9036.4905,
+      "currency": "EUR"
+    }
+  ],
+  "transactions": [
+    {
+      "id": "661af492-4500-47af-8fb7-0592a0a2bb71",
+      "type": "debit",
+      "playerId": "test-player-1",
+      "amount": 100,
+      "idempotencyKey": "bet-manual-006",
+      "createdAt": 1777569364517
+    },
+    {
+      "id": "0aca95f7-6c79-4883-a0ba-cee951104745",
+      "type": "credit",
+      "playerId": "test-player-1",
+      "amount": 351.406,
+      "idempotencyKey": "cashout:0d4f9123-e59f-4a7a-abd2-daf262156e71:test-player-1",
+      "createdAt": 1777569399805
+    },
+    {
+      "id": "430492f6-7df0-46aa-b736-7de7d51c259b",
+      "type": "debit",
+      "playerId": "edb7d3f2-9802-4f6f-82ec-1c1577560cf6",
+      "amount": 5,
+      "idempotencyKey": "bet_c5f45119-620f-432c-af7d-c0605b86ae1a_1777570514471_abe9133d0c14b8",
+      "createdAt": 1777570515047
+    },
+    {
+      "id": "3a0589e2-8e59-4eff-8560-dddb93d27006",
+      "type": "debit",
+      "playerId": "ae182fa4-f83c-4c4f-8610-435d0f431a92",
+      "amount": 10,
+      "idempotencyKey": "bet_50da958a-c448-49ed-9c65-08706542a667_1777570634619_eb1a6dd304167",
+      "createdAt": 1777570635526
+    },
+    {
+      "id": "96bdda83-ff9f-406e-8acc-09f477063004",
+      "type": "debit",
+      "playerId": "ae182fa4-f83c-4c4f-8610-435d0f431a92",
+      "amount": 5,
+      "idempotencyKey": "bet_334823a6-fb4a-479e-a1d3-a496420879d7_1777570659438_75ad97ce1214c8",
+      "createdAt": 1777570660308
+    },
+    {
+      "id": "22ed1833-21ed-4e14-b17f-9928a998eb0c",
+      "type": "credit",
+      "playerId": "ae182fa4-f83c-4c4f-8610-435d0f431a92",
+      "amount": 5.75915,
+      "idempotencyKey": "cashout:334823a6-fb4a-479e-a1d3-a496420879d7:ae182fa4-f83c-4c4f-8610-435d0f431a92",
+      "createdAt": 1777570668273
+    },
+    {
+      "id": "a315943e-a2df-4a49-9896-e408100bd151",
+      "type": "debit",
+      "playerId": "ae182fa4-f83c-4c4f-8610-435d0f431a92",
+      "amount": 50,
+      "idempotencyKey": "bet_a6ad2100-0269-4b22-83ed-7d9509aaa361_1777570680879_2db08ebabb43",
+      "createdAt": 1777570681779
+    },
+    {
+      "id": "ef56ed4d-2959-4f57-9951-1ffd9ec4400c",
+      "type": "debit",
+      "playerId": "ae182fa4-f83c-4c4f-8610-435d0f431a92",
+      "amount": 50,
+      "idempotencyKey": "bet_15b1b9e9-a80f-4d07-bcd0-9d9151418699_1777570707936_4fc5428f751f78",
+      "createdAt": 1777570708805
+    },
+    {
+      "id": "b18691a3-e349-4209-966f-ac1293f481ba",
+      "type": "credit",
+      "playerId": "ae182fa4-f83c-4c4f-8610-435d0f431a92",
+      "amount": 68.144,
+      "idempotencyKey": "cashout:15b1b9e9-a80f-4d07-bcd0-9d9151418699:ae182fa4-f83c-4c4f-8610-435d0f431a92",
+      "createdAt": 1777570722825
+    },
+    {
+      "id": "01d07bc9-d186-4127-b757-538b07123c50",
+      "type": "debit",
+      "playerId": "ae182fa4-f83c-4c4f-8610-435d0f431a92",
+      "amount": 50,
+      "idempotencyKey": "bet_ceb4547a-15ba-42c2-870a-a3f7e28aa000_1777570744534_7676d098444738",
+      "createdAt": 1777570745416
+    },
+    {
+      "id": "e41f913e-6069-4686-958d-5eecf4bfe755",
+      "type": "credit",
+      "playerId": "ae182fa4-f83c-4c4f-8610-435d0f431a92",
+      "amount": 72.67099999999999,
+      "idempotencyKey": "cashout:ceb4547a-15ba-42c2-870a-a3f7e28aa000:ae182fa4-f83c-4c4f-8610-435d0f431a92",
+      "createdAt": 1777570757341
+    },
+    {
+      "id": "d203e569-4bac-49ff-9dc4-e57f9425fa03",
+      "type": "debit",
+      "playerId": "ae182fa4-f83c-4c4f-8610-435d0f431a92",
+      "amount": 450,
+      "idempotencyKey": "bet_d470b56b-9162-411e-bbde-5368d903a804_1777570800828_ab33988efc7f9",
+      "createdAt": 1777570801680
+    },
+    {
+      "id": "621ff3b1-5fa0-461e-b4f0-a1606913d225",
+      "type": "credit",
+      "playerId": "ae182fa4-f83c-4c4f-8610-435d0f431a92",
+      "amount": 579.1949999999999,
+      "idempotencyKey": "cashout:d470b56b-9162-411e-bbde-5368d903a804:ae182fa4-f83c-4c4f-8610-435d0f431a92",
+      "createdAt": 1777570810228
+    },
+    {
+      "id": "7e72e49a-7d19-4005-bb2a-a9865de52017",
+      "type": "debit",
+      "playerId": "ae182fa4-f83c-4c4f-8610-435d0f431a92",
+      "amount": 500,
+      "idempotencyKey": "bet_e3794a36-6451-46c0-953a-520fddee99ac_1777570830347_2f20a9cba856a",
+      "createdAt": 1777570831218
+    },
+    {
+      "id": "81d8e46b-6906-4740-b159-c5d4d4a5b38f",
+      "type": "credit",
+      "playerId": "ae182fa4-f83c-4c4f-8610-435d0f431a92",
+      "amount": 1192.7749999999999,
+      "idempotencyKey": "cashout:e3794a36-6451-46c0-953a-520fddee99ac:ae182fa4-f83c-4c4f-8610-435d0f431a92",
+      "createdAt": 1777570854834
+    },
+    {
+      "id": "5932acc7-610b-4126-ba21-fb704e1c1922",
+      "type": "debit",
+      "playerId": "ae182fa4-f83c-4c4f-8610-435d0f431a92",
+      "amount": 500,
+      "idempotencyKey": "bet_86c31551-e5bb-4dec-bfcd-0ace2c836788_1777570870495_3c74a34ef36218",
+      "createdAt": 1777570871338
+    },
+    {
+      "id": "fd72cfd7-6104-4369-8009-bb3f2e2ff6f2",
+      "type": "credit",
+      "playerId": "ae182fa4-f83c-4c4f-8610-435d0f431a92",
+      "amount": 601.3850000000001,
+      "idempotencyKey": "cashout:86c31551-e5bb-4dec-bfcd-0ace2c836788:ae182fa4-f83c-4c4f-8610-435d0f431a92",
+      "createdAt": 1777570880857
+    },
+    {
+      "id": "58231553-49ce-4e49-9459-a40c5c4024a6",
+      "type": "debit",
+      "playerId": "ae182fa4-f83c-4c4f-8610-435d0f431a92",
+      "amount": 100,
+      "idempotencyKey": "bet_41ab94f3-7adf-417a-8efc-79e05f715c66_1777571240600_251488b96420c8",
+      "createdAt": 1777571241392
+    },
+    {
+      "id": "d339b6b3-7920-4ad5-b5ae-edddf3d89d34",
+      "type": "credit",
+      "playerId": "ae182fa4-f83c-4c4f-8610-435d0f431a92",
+      "amount": 155.773,
+      "idempotencyKey": "cashout:41ab94f3-7adf-417a-8efc-79e05f715c66:ae182fa4-f83c-4c4f-8610-435d0f431a92",
+      "createdAt": 1777571256323
+    },
+    {
+      "id": "d71be96b-e642-47c6-83fd-effc98565e43",
+      "type": "debit",
+      "playerId": "ae182fa4-f83c-4c4f-8610-435d0f431a92",
+      "amount": 100,
+      "idempotencyKey": "bet_98501e88-fbdb-434a-9da0-5970dd1f718c_1777571757615_2eb224b1ead388",
+      "createdAt": 1777571758338
+    },
+    {
+      "id": "91a34d2c-27f5-4527-b3a0-da4bae0d6c42",
+      "type": "debit",
+      "playerId": "ae182fa4-f83c-4c4f-8610-435d0f431a92",
+      "amount": 100,
+      "idempotencyKey": "bet_44855d17-b42c-492a-a189-806d18838993_1777571849086_c8f4d45ca96c7",
+      "createdAt": 1777571849896
+    },
+    {
+      "id": "e063721a-f8db-4f54-8ad2-3e05816ded55",
+      "type": "debit",
+      "playerId": "f35c795a-bb4c-4461-8186-d72b5ee95396",
+      "amount": 100,
+      "idempotencyKey": "bet_3cbc8c3a-3ba2-43d7-89ae-282071110354_1777650882872_94999d89408408",
+      "createdAt": 1777650882876
+    },
+    {
+      "id": "1cd62cf5-fbaf-43a7-81b2-fdedc712a442",
+      "type": "credit",
+      "playerId": "f35c795a-bb4c-4461-8186-d72b5ee95396",
+      "amount": 222.15699999999998,
+      "idempotencyKey": "cashout:3cbc8c3a-3ba2-43d7-89ae-282071110354:f35c795a-bb4c-4461-8186-d72b5ee95396",
+      "createdAt": 1777650904909
+    },
+    {
+      "id": "69172609-ac31-4922-95b5-8d6bc9c5984e",
+      "type": "debit",
+      "playerId": "f35c795a-bb4c-4461-8186-d72b5ee95396",
+      "amount": 100,
+      "idempotencyKey": "bet_50a06fea-4d2f-4f60-861b-d844a28d17e6_1777651972354_8079b4cc63d608",
+      "createdAt": 1777651972354
+    },
+    {
+      "id": "0dda96cb-c6e8-4a4c-8baf-7493a867fb64",
+      "type": "credit",
+      "playerId": "f35c795a-bb4c-4461-8186-d72b5ee95396",
+      "amount": 129.061,
+      "idempotencyKey": "cashout:50a06fea-4d2f-4f60-861b-d844a28d17e6:f35c795a-bb4c-4461-8186-d72b5ee95396",
+      "createdAt": 1777651980339
+    },
+    {
+      "id": "32f3117c-1c0f-4135-b54f-cb242c8b2795",
+      "type": "debit",
+      "playerId": "usr_1778517277006_76795",
+      "amount": 1000,
+      "idempotencyKey": "launch-sync:bae6d870-e775-4960-ab8f-64db772e53ee:debit",
+      "createdAt": 1778517804940
+    },
+    {
+      "id": "444c6248-ae3a-4b84-8acd-2b7748b9651f",
+      "type": "debit",
+      "playerId": "usr_1778518069112_31753",
+      "amount": 100,
+      "idempotencyKey": "bet_d7964b7e-5a87-4fd9-bad9-7e0f10cdb7b0_5016d493-d362-4f73-839f-2791a2e9405c",
+      "createdAt": 1778518180058
+    },
+    {
+      "id": "2c0c8860-ec2a-40f9-8a2d-7717c66b47c1",
+      "type": "credit",
+      "playerId": "usr_1778518069112_31753",
+      "amount": 100,
+      "idempotencyKey": "launch-sync:5e571689-5790-47ac-b5c3-d1408ba0d84f:credit",
+      "createdAt": 1778518210407
+    },
+    {
+      "id": "99495928-2491-4949-bd50-16982693e468",
+      "type": "debit",
+      "playerId": "usr_1778518069112_31753",
+      "amount": 100,
+      "idempotencyKey": "bet_7cf7322f-f276-4fe6-9df1-6627f0f98884_4cca0083-6ae0-45e1-86ed-16f3132dd014",
+      "createdAt": 1778518240788
+    },
+    {
+      "id": "a504fe80-d4e2-4412-bd73-634e3879723d",
+      "type": "credit",
+      "playerId": "usr_1778518069112_31753",
+      "amount": 100,
+      "idempotencyKey": "launch-sync:4292a1a0-d1d5-4824-896d-f025417b60e6:credit",
+      "createdAt": 1778518883845
+    },
+    {
+      "id": "dfa499ae-91cd-489d-8a77-5920b54c5806",
+      "type": "debit",
+      "playerId": "usr_1778518069112_31753",
+      "amount": 100,
+      "idempotencyKey": "bet_a3d591f5-e97a-4699-83cd-011c425eabd8_f4652842-3558-4abc-9840-cb19ead44474",
+      "createdAt": 1778518890991
+    },
+    {
+      "id": "1c433b21-7e31-4806-9936-5413b781d7fa",
+      "type": "credit",
+      "playerId": "usr_1778518069112_31753",
+      "amount": 500,
+      "idempotencyKey": "launch-sync:c3ac47b5-9108-42de-893b-8c85adbd81df:credit",
+      "createdAt": 1778519628171
+    },
+    {
+      "id": "91c14c46-b0ae-4231-8c70-614953bd0dc3",
+      "type": "debit",
+      "playerId": "usr_1778518069112_31753",
+      "amount": 150,
+      "idempotencyKey": "bet_cdeb83e6-8e44-4b25-90de-a1a14562f3ae_1a005adb-a7c4-4502-aca3-c924752f7a85",
+      "createdAt": 1778519631096
+    },
+    {
+      "id": "ff625c8d-51ee-45b4-8c03-ebcb58325766",
+      "type": "credit",
+      "playerId": "usr_1778518069112_31753",
+      "amount": 295.584,
+      "idempotencyKey": "cashout:cdeb83e6-8e44-4b25-90de-a1a14562f3ae:usr_1778518069112_31753",
+      "createdAt": 1778519646457
+    },
+    {
+      "id": "f5b42521-e2f7-42ed-a52b-609151832677",
+      "type": "debit",
+      "playerId": "usr_1778006145550_48614",
+      "amount": 200,
+      "idempotencyKey": "bet_37535a1b-2cd7-4bc1-83ad-719726278428_47053940-3e44-42c1-b75f-4ac3ea4e7eba",
+      "createdAt": 1778526347788
+    },
+    {
+      "id": "43872ea2-147c-43ec-beae-becfbb4a72e1",
+      "type": "credit",
+      "playerId": "usr_1778006145550_48614",
+      "amount": 284.69,
+      "idempotencyKey": "cashout:37535a1b-2cd7-4bc1-83ad-719726278428:usr_1778006145550_48614",
+      "createdAt": 1778526362776
+    },
+    {
+      "id": "2e6ff58c-ffc5-4cb1-bc70-d88ce602f87f",
+      "type": "debit",
+      "playerId": "undefined",
+      "amount": 100,
+      "idempotencyKey": "bet_9afd7f80-7ce6-440e-b8e0-6f3defdc4214_956375cd-01ab-4ec2-8432-0e2d84a5443a",
+      "createdAt": 1778605801901
+    },
+    {
+      "id": "c17ca099-1ead-4f58-84ca-1423240fb9f5",
+      "type": "credit",
+      "playerId": "undefined",
+      "amount": 253.594,
+      "idempotencyKey": "cashout:9afd7f80-7ce6-440e-b8e0-6f3defdc4214:undefined",
+      "createdAt": 1778605830473
+    },
+    {
+      "id": "d95cb61b-6cec-487c-9947-bca1647a48cf",
+      "type": "debit",
+      "playerId": "undefined",
+      "amount": 100,
+      "idempotencyKey": "bet_8d810b08-295f-487b-bbcf-689f63f6220f_20e7b393-fafa-426a-8833-6424120b300c",
+      "createdAt": 1778606907269
+    },
+    {
+      "id": "bc5dd083-ed7a-457f-a98d-39198d98cffd",
+      "type": "debit",
+      "playerId": "undefined",
+      "amount": 200,
+      "idempotencyKey": "bet_e5951d74-9c1f-4a78-a15e-afa9c5a9dcba_5b846e3c-c413-4d94-a640-2ec37f088e97",
+      "createdAt": 1778606927549
+    },
+    {
+      "id": "214612a1-a054-40e3-b2b1-c12c9002aa5f",
+      "type": "credit",
+      "playerId": "undefined",
+      "amount": 306.32599999999996,
+      "idempotencyKey": "cashout:e5951d74-9c1f-4a78-a15e-afa9c5a9dcba:undefined",
+      "createdAt": 1778606943439
+    },
+    {
+      "id": "8056c2ce-4e2b-427d-9f1d-6ba77c25a1eb",
+      "type": "debit",
+      "playerId": "undefined",
+      "amount": 200,
+      "idempotencyKey": "bet_5a0d223d-e4be-4505-8ca5-21165e6769ec_c83abb2b-a58a-41ff-a9ee-0bee043ca75d",
+      "createdAt": 1778607330254
+    },
+    {
+      "id": "5d5a38e5-251d-4256-afcb-8aa3075492fb",
+      "type": "debit",
+      "playerId": "undefined",
+      "amount": 200,
+      "idempotencyKey": "bet_7ef5f950-58b3-4c8b-bea9-ef051f1d8a09_9835c13b-eb91-4579-a32c-a67f6d4898fd",
+      "createdAt": 1778607447866
+    },
+    {
+      "id": "b1bf46dd-bcc4-46c9-babd-198c0332e9b1",
+      "type": "debit",
+      "playerId": "undefined",
+      "amount": 100,
+      "idempotencyKey": "bet_9cd4ffc1-94d0-4e3c-9bdc-b5a7c72e9bf8_3f36363d-0fb9-4059-adbc-fdf8dad23716",
+      "createdAt": 1778609014716
+    },
+    {
+      "id": "26d423fe-34ce-4d5d-a7d9-06bacb9a2624",
+      "type": "credit",
+      "playerId": "undefined",
+      "amount": 118.16199999999999,
+      "idempotencyKey": "cashout:9cd4ffc1-94d0-4e3c-9bdc-b5a7c72e9bf8:undefined",
+      "createdAt": 1778609023939
+    },
+    {
+      "id": "979435b3-5a5d-44a5-97c3-7efceb2614b3",
+      "type": "debit",
+      "playerId": "usr_1778006145550_48614",
+      "amount": 150,
+      "idempotencyKey": "bet_7025e773-11f1-4f35-97b4-3783aef3afd2_8f232658-dc9a-47b2-804e-3bc2d5e46185",
+      "createdAt": 1778609620922
+    },
+    {
+      "id": "d7e18547-5dc0-47f6-afbd-d0900074afea",
+      "type": "credit",
+      "playerId": "usr_1778006145550_48614",
+      "amount": 252.519,
+      "idempotencyKey": "cashout:7025e773-11f1-4f35-97b4-3783aef3afd2:usr_1778006145550_48614",
+      "createdAt": 1778609638921
+    },
+    {
+      "id": "b460b83d-b118-4d33-bf33-ebd7509a370e",
+      "type": "credit",
+      "playerId": "usr_1778789467557_8b6cfe52",
+      "amount": 1000,
+      "idempotencyKey": "casino-register:usr_1778789467557_8b6cfe52",
+      "createdAt": 1778789467561
+    },
+    {
+      "id": "2c74eb60-9ab3-4652-995c-ea54a4cbac8f",
+      "type": "debit",
+      "playerId": "usr_1778789467557_8b6cfe52",
+      "amount": 2000,
+      "idempotencyKey": "casino-withdrawal:wd_1778790443904_631c3876",
+      "createdAt": 1778790516672
+    },
+    {
+      "id": "cf5c758b-55f5-45f6-b51a-b0ed96f7a33c",
+      "type": "credit",
+      "playerId": "usr_1778789467557_8b6cfe52",
+      "amount": 1000,
+      "idempotencyKey": "casino-deposit-approve:dep_1778792084807_97b5dde2",
+      "createdAt": 1778792089157
+    },
+    {
+      "id": "688e8a2b-036d-4a1f-bf44-7595b87496d6",
+      "type": "debit",
+      "playerId": "usr_1778789467557_8b6cfe52",
+      "amount": 500,
+      "idempotencyKey": "casino-withdrawal-reserve:wd_1778792119617_d21805b1",
+      "createdAt": 1778792119617
+    },
+    {
+      "id": "8cb4e54d-8fac-4c21-ac88-2ea4575a5ae8",
+      "type": "credit",
+      "playerId": "usr_1778789467557_8b6cfe52",
+      "amount": 100,
+      "idempotencyKey": "casino-manual-credit:manual_1778793509252_2db82394",
+      "createdAt": 1778793509253
+    },
+    {
+      "id": "1fd05920-7cac-47c7-8309-94ac30be2899",
+      "type": "credit",
+      "playerId": "usr_1778794249366_8e069f14",
+      "amount": 1000,
+      "idempotencyKey": "casino-deposit-approve:dep_1778883505671_d7a4d210",
+      "createdAt": 1778883517529
+    },
+    {
+      "id": "54e68814-e030-4abf-b174-8004dd09358e",
+      "type": "debit",
+      "playerId": "usr_1778794249366_8e069f14",
+      "amount": 500,
+      "idempotencyKey": "casino-withdrawal-reserve:wd_1778883881473_26873f88",
+      "createdAt": 1778883881473
+    },
+    {
+      "id": "01f9bc0b-cae3-4da0-9079-a173cebee029",
+      "type": "credit",
+      "playerId": "usr_1778794249366_8e069f14",
+      "amount": 500,
+      "idempotencyKey": "casino-withdrawal-refund:wd_1778883881473_26873f88",
+      "createdAt": 1778883942311
+    },
+    {
+      "id": "7bc15e37-e7e1-4f1e-bdbf-534a5b2d053f",
+      "type": "debit",
+      "playerId": "usr_1778794249366_8e069f14",
+      "amount": 100,
+      "idempotencyKey": "bet_a5170851-bc87-4b6e-8f94-5dad32df080f_1778883977887_ec6c45d890452",
+      "createdAt": 1778883977933
+    },
+    {
+      "id": "8ee2dfdf-7cf1-4239-9c7a-1ef789610b34",
+      "type": "credit",
+      "playerId": "usr_1778794249366_8e069f14",
+      "amount": 163.288,
+      "idempotencyKey": "cashout:a5170851-bc87-4b6e-8f94-5dad32df080f:usr_1778794249366_8e069f14",
+      "createdAt": 1778883989939
+    },
+    {
+      "id": "728918ac-800b-4c88-9163-1b3ffbd600f0",
+      "type": "debit",
+      "playerId": "usr_1778794249366_8e069f14",
+      "amount": 500,
+      "idempotencyKey": "bet_882df08a-a486-4504-ba77-3d4a987a095e_1778884014737_197a3b4518737",
+      "createdAt": 1778884014791
+    },
+    {
+      "id": "d953b5c9-a5b0-4f67-8341-eae24b5e5456",
+      "type": "debit",
+      "playerId": "usr_1778794249366_8e069f14",
+      "amount": 500,
+      "idempotencyKey": "bet_042e3974-bf38-4f7d-a0dd-62160f429883_1778884040011_e13e40e32b137",
+      "createdAt": 1778884040070
+    },
+    {
+      "id": "0a6c0710-1b54-4042-ae5e-c2d8a1637952",
+      "type": "credit",
+      "playerId": "usr_1778887200686_07d9191b",
+      "amount": 1000,
+      "idempotencyKey": "casino-deposit-approve:dep_1778887317742_bf6cfd73",
+      "createdAt": 1778887364856
+    },
+    {
+      "id": "da4670dc-42fc-433c-b883-f834fbd28e84",
+      "type": "debit",
+      "playerId": "usr_1778887200686_07d9191b",
+      "amount": 350,
+      "idempotencyKey": "bet_455b6bbc-d63f-4ad6-beb6-4ce07b995282_1778887424466_b66dfa826f12a8",
+      "createdAt": 1778887424587
+    },
+    {
+      "id": "3fd06266-e2b0-4236-99ff-0feecca540b4",
+      "type": "debit",
+      "playerId": "usr_1778887200686_07d9191b",
+      "amount": 250,
+      "idempotencyKey": "bet_f731fa1f-9ceb-4714-9a11-b58ed433eb6f_1778887449051_1d800e1929352",
+      "createdAt": 1778887449157
+    },
+    {
+      "id": "b7f2f9f7-1bbd-46c3-927b-63ca4ad324c3",
+      "type": "credit",
+      "playerId": "usr_1778887200686_07d9191b",
+      "amount": 282.60249999999996,
+      "idempotencyKey": "cashout:f731fa1f-9ceb-4714-9a11-b58ed433eb6f:usr_1778887200686_07d9191b",
+      "createdAt": 1778887456134
+    },
+    {
+      "id": "f7a1511a-9d47-4a57-9888-73b86bb350f1",
+      "type": "credit",
+      "playerId": "usr_1778930138885_bf9339c5",
+      "amount": 10000,
+      "idempotencyKey": "casino-deposit-approve:dep_1778930254219_bf4b5194",
+      "createdAt": 1778930273353
+    },
+    {
+      "id": "cb4148db-f47c-4f9a-bbb0-f31790215d20",
+      "type": "debit",
+      "playerId": "usr_1778930138885_bf9339c5",
+      "amount": 150,
+      "idempotencyKey": "bet_047ab748-aee5-48aa-b262-14f573cbf01c_1778930353791_6f0a53b85785",
+      "createdAt": 1778930353929
+    },
+    {
+      "id": "7ac7df0c-6e35-475e-a2b0-8e7de4d32cec",
+      "type": "credit",
+      "playerId": "usr_1778930138885_bf9339c5",
+      "amount": 186.49049999999997,
+      "idempotencyKey": "cashout:047ab748-aee5-48aa-b262-14f573cbf01c:usr_1778930138885_bf9339c5",
+      "createdAt": 1778930362242
+    },
+    {
+      "id": "d56e1d16-1534-4e87-8701-4a4858620ed4",
+      "type": "debit",
+      "playerId": "usr_1778930138885_bf9339c5",
+      "amount": 500,
+      "idempotencyKey": "bet_fdb0de39-ac4b-4476-a305-26895644359f_1778930548323_36127219cdf7",
+      "createdAt": 1778930548456
+    },
+    {
+      "id": "cb8ce357-4b2a-4a3e-82cc-50ea4cd2f1c0",
+      "type": "credit",
+      "playerId": "usr_1778930138885_bf9339c5",
+      "amount": 500,
+      "idempotencyKey": "cashout:fdb0de39-ac4b-4476-a305-26895644359f:usr_1778930138885_bf9339c5",
+      "createdAt": 1778930549376
+    },
+    {
+      "id": "72ee95d2-dfb0-40ce-84fd-8ef0a64c8a03",
+      "type": "debit",
+      "playerId": "usr_1778930138885_bf9339c5",
+      "amount": 500,
+      "idempotencyKey": "bet_4408c45a-a03b-42ec-98fc-36953f6beee5_1778930584413_e0b391bca8e53",
+      "createdAt": 1778930584536
+    },
+    {
+      "id": "bed1a99a-60d0-438e-aad3-75129cbcee02",
+      "type": "debit",
+      "playerId": "usr_1778930138885_bf9339c5",
+      "amount": 500,
+      "idempotencyKey": "bet_8e0bc1e3-b151-4183-92ec-391642884a92_1778930652018_9f8d10fad629d8",
+      "createdAt": 1778930652151
+    },
+    {
+      "id": "8e3c59b2-929c-4973-9491-c8dc6c589a90",
+      "type": "credit",
+      "playerId": "usr_1778794249366_8e069f14",
+      "amount": 2000,
+      "idempotencyKey": "casino-deposit-approve:dep_1778937877841_e8cb6c61",
+      "createdAt": 1778937934873
+    },
+    {
+      "id": "e6d98d94-5e44-45e7-8622-afdf78ed03b2",
+      "type": "debit",
+      "playerId": "usr_1778794249366_8e069f14",
+      "amount": 1500,
+      "idempotencyKey": "casino-withdrawal-reserve:wd_1778937991374_9ef61765",
+      "createdAt": 1778937991374
+    },
+    {
+      "id": "df386336-99be-4e68-81d5-9663d3df9bb3",
+      "type": "debit",
+      "playerId": "usr_1778794249366_8e069f14",
+      "amount": 10,
+      "idempotencyKey": "bet_f3294d1d-2e1b-4b10-a741-7e4e697bb4b7_1778938232941_681be39b32c4a8",
+      "createdAt": 1778938233301
+    },
+    {
+      "id": "ac57a1bb-12e8-45d9-b0b6-52b0518909d8",
+      "type": "credit",
+      "playerId": "usr_1778794249366_8e069f14",
+      "amount": 20.961999999999996,
+      "idempotencyKey": "cashout:f3294d1d-2e1b-4b10-a741-7e4e697bb4b7:usr_1778794249366_8e069f14",
+      "createdAt": 1778938256773
+    },
+    {
+      "id": "7c579796-4fc4-4236-a238-920b73f90dc0",
+      "type": "debit",
+      "playerId": "usr_1778789467557_8b6cfe52",
+      "amount": 500,
+      "idempotencyKey": "bet_5b458612-2d27-47dc-ae46-ea5471f9d618_1778938490243_a30a1930c53ea8",
+      "createdAt": 1778938490339
+    },
+    {
+      "id": "af5b32ed-256f-42ff-9e0f-4dcf5e801cf4",
+      "type": "credit",
+      "playerId": "usr_1778789467557_8b6cfe52",
+      "amount": 838.895,
+      "idempotencyKey": "cashout:5b458612-2d27-47dc-ae46-ea5471f9d618:usr_1778789467557_8b6cfe52",
+      "createdAt": 1778938505916
+    }
+  ],
+  "sessions": [
+    {
+      "token": "b58d1f35-864a-4e3d-9b2d-1976897898c5",
+      "sessionId": "e4ba5721-eb3f-42d7-9166-78834ec9a7f2",
+      "operatorId": "bee-casino-demo",
+      "playerId": "usr_test_1",
+      "currency": "EUR",
+      "createdAt": 1778514835491
+    },
+    {
+      "token": "fbfa6922-03bf-479f-bec1-15509732ecf9",
+      "sessionId": "3f03e4b6-fd76-4f42-bf5f-a2edddad94a0",
+      "operatorId": "bee-casino-demo",
+      "playerId": "usr_1778006145550_48614",
+      "currency": "EUR",
+      "createdAt": 1778515781446
+    },
+    {
+      "token": "0bba6cf2-f82a-4c0c-9808-ac070e00a410",
+      "sessionId": "4b191d99-8645-4f21-89bd-f6d1facced30",
+      "operatorId": "bee-casino-demo",
+      "playerId": "usr_1778517277006_76795",
+      "currency": "EUR",
+      "createdAt": 1778517409918
+    },
+    {
+      "token": "a9325bbc-5adc-4d2a-9671-425d2ad68dc7",
+      "sessionId": "bae6d870-e775-4960-ab8f-64db772e53ee",
+      "operatorId": "bee-casino-demo",
+      "playerId": "usr_1778517277006_76795",
+      "currency": "EUR",
+      "createdAt": 1778517804938
+    },
+    {
+      "token": "0380a161-c5ba-44b7-91a3-dc56ed0385ee",
+      "sessionId": "202b0773-b7d1-462f-a954-3cee5d2b8936",
+      "operatorId": "bee-casino-demo",
+      "playerId": "usr_1778518069112_31753",
+      "currency": "EUR",
+      "createdAt": 1778518163659
+    },
+    {
+      "token": "7dcbd121-1f6f-4058-b771-20a6e3991467",
+      "sessionId": "5e571689-5790-47ac-b5c3-d1408ba0d84f",
+      "operatorId": "bee-casino-demo",
+      "playerId": "usr_1778518069112_31753",
+      "currency": "EUR",
+      "createdAt": 1778518210405
+    },
+    {
+      "token": "b820cbe5-59bc-49fd-ae38-414fde93a5e0",
+      "sessionId": "4292a1a0-d1d5-4824-896d-f025417b60e6",
+      "operatorId": "bee-casino-demo",
+      "playerId": "usr_1778518069112_31753",
+      "currency": "EUR",
+      "createdAt": 1778518883844
+    },
+    {
+      "token": "fd509a20-4b57-4082-95e0-517459888ad5",
+      "sessionId": "c3ac47b5-9108-42de-893b-8c85adbd81df",
+      "operatorId": "bee-casino-demo",
+      "playerId": "usr_1778518069112_31753",
+      "currency": "EUR",
+      "createdAt": 1778519628170
+    },
+    {
+      "token": "ae2bb7b2-fd3c-4175-baa7-0b74ac2fd1e1",
+      "sessionId": "9df3e01c-c7ba-4465-bd0d-71e74869ebd8",
+      "operatorId": "bee-casino-demo",
+      "playerId": "usr_1778006145550_48614",
+      "currency": "EUR",
+      "createdAt": 1778526316926
+    },
+    {
+      "token": "6fbe9fa4-ab6b-4a8d-8069-fc0af3387014",
+      "sessionId": "067d2382-04e4-4a6f-a4bc-c9d75b8d87a0",
+      "operatorId": "bee-casino-demo",
+      "playerId": "usr_1778006145550_48614",
+      "currency": "EUR",
+      "createdAt": 1778605746474
+    },
+    {
+      "token": "fdfe2ae6-ed79-48b2-b9a7-108185e2b256",
+      "sessionId": "37aaf25c-2969-4416-9731-233fcc799be2",
+      "operatorId": "bee-casino-demo",
+      "playerId": "usr_1778006145550_48614",
+      "currency": "EUR",
+      "createdAt": 1778605844876
+    },
+    {
+      "token": "a9fbc625-5c96-42d1-a35a-d3ebcf3cf4cf",
+      "sessionId": "ef5b385d-c98f-4b9a-af7d-b33b3b9218ca",
+      "operatorId": "bee-casino-demo",
+      "playerId": "usr_1778006145550_48614",
+      "currency": "EUR",
+      "createdAt": 1778606893368
+    },
+    {
+      "token": "be09a05a-db9f-4a66-9afe-84d6c5f353e5",
+      "sessionId": "3f12125e-5ff7-4b1d-af3b-1e68b1b270fa",
+      "operatorId": "bee-casino-demo",
+      "playerId": "usr_1778006145550_48614",
+      "currency": "EUR",
+      "createdAt": 1778607304578
+    },
+    {
+      "token": "e1f8fad8-1cdc-41c7-a6b5-520e909c54f6",
+      "sessionId": "7f539f71-66c6-4beb-91e5-3d5bcd878666",
+      "operatorId": "bee-casino-demo",
+      "playerId": "usr_1778006145550_48614",
+      "currency": "EUR",
+      "createdAt": 1778607372980
+    },
+    {
+      "token": "64df25ed-9fa9-4572-9976-7ec023a0c4a7",
+      "sessionId": "960e996e-c54f-4b02-965d-cd596774b98a",
+      "operatorId": "bee-casino-demo",
+      "playerId": "usr_1778006145550_48614",
+      "currency": "EUR",
+      "createdAt": 1778607427147
+    },
+    {
+      "token": "858078e6-9ab3-41f6-aedc-e3e56fb31245",
+      "sessionId": "a74420aa-cd2f-4928-b4d3-32e9d82c3db6",
+      "operatorId": "bee-casino-demo",
+      "playerId": "usr_1778006145550_48614",
+      "currency": "EUR",
+      "createdAt": 1778607887168
+    },
+    {
+      "token": "3c6b2bad-a055-4d3a-9d3f-fc13adddf777",
+      "sessionId": "504e3d84-fa2b-4075-a51a-c1802665b8d0",
+      "operatorId": "bee-casino-demo",
+      "playerId": "usr_1778006145550_48614",
+      "currency": "EUR",
+      "createdAt": 1778608076277
+    },
+    {
+      "token": "9734654d-611c-4b35-a556-e22eb305265c",
+      "sessionId": "ee570144-9cab-48eb-a9e6-2ca126e0513e",
+      "operatorId": "bee-casino-demo",
+      "playerId": "usr_1778006145550_48614",
+      "currency": "EUR",
+      "createdAt": 1778609012355
+    },
+    {
+      "token": "61672743-edfc-426c-b89c-2561d4e6b160",
+      "sessionId": "0b58e788-870f-413b-874d-987c60daef50",
+      "operatorId": "bee-casino-demo",
+      "playerId": "usr_1778006145550_48614",
+      "currency": "EUR",
+      "createdAt": 1778609109505
+    },
+    {
+      "token": "21b00d95-b3a3-404a-89b4-a807efe93eba",
+      "sessionId": "1f697f56-9847-4bd7-a8c4-e48e660161a1",
+      "operatorId": "bee-casino-demo",
+      "playerId": "usr_1778006145550_48614",
+      "currency": "EUR",
+      "createdAt": 1778609596816
+    },
+    {
+      "token": "69062306-16cd-428a-bd60-087817ccb24c",
+      "sessionId": "4b67ab4d-b19e-4b4c-8b32-5fe794b7f839",
+      "operatorId": "bee-casino-demo",
+      "playerId": "usr_1778789467557_8b6cfe52",
+      "currency": "EUR",
+      "createdAt": 1778798880986
+    },
+    {
+      "token": "c3261a10-0cb8-4fe3-91b3-68fe83894a22",
+      "sessionId": "c1bbce8f-0351-48c7-af8b-cb9048b69a23",
+      "operatorId": "bee-casino-demo",
+      "playerId": "usr_1778794249366_8e069f14",
+      "currency": "EUR",
+      "createdAt": 1778883970829
+    },
+    {
+      "token": "951b1621-ae5f-4860-ba96-25074a40ea35",
+      "sessionId": "6b5903bd-0201-4f04-9c78-9bcd7f115d85",
+      "operatorId": "bee-casino-demo",
+      "playerId": "usr_1778887200686_07d9191b",
+      "currency": "EUR",
+      "createdAt": 1778887276717
+    },
+    {
+      "token": "d38c948b-aa9f-4329-8219-5466332370de",
+      "sessionId": "3b0ade91-777f-4ea7-9530-f4b56bdd656e",
+      "operatorId": "bee-casino-demo",
+      "playerId": "usr_1778887200686_07d9191b",
+      "currency": "EUR",
+      "createdAt": 1778887374026
+    },
+    {
+      "token": "6ccb72dd-3285-4048-aa2c-7bf3f4c2d818",
+      "sessionId": "d8fff0d0-8593-4ee5-889a-38665ea472ca",
+      "operatorId": "bee-casino-demo",
+      "playerId": "usr_1778930138885_bf9339c5",
+      "currency": "EUR",
+      "createdAt": 1778930320040
+    },
+    {
+      "token": "b5ee71e7-50c8-4ba4-b5da-3e84032447e8",
+      "sessionId": "7e4c9cec-e2e5-43fc-89e7-1ad46bf71a47",
+      "operatorId": "bee-casino-demo",
+      "playerId": "usr_1778794249366_8e069f14",
+      "currency": "EUR",
+      "createdAt": 1778938106601
+    },
+    {
+      "token": "84b50d0e-7bea-482d-9fd8-6507422a3a2e",
+      "sessionId": "5552c1df-7d54-46a7-958e-220429f9747c",
+      "operatorId": "bee-casino-demo",
+      "playerId": "usr_1778789467557_8b6cfe52",
+      "currency": "EUR",
+      "createdAt": 1778938443866
+    }
+  ]
+}

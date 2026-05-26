@@ -1,0 +1,99 @@
+<!DOCTYPE html><html lang="tr"><head><meta charset="UTF-8"/><title>Esnaf Casino - Çekimler</title><meta name="viewport" content="width=device-width,initial-scale=1.0"/><style>
+:root{
+  --bg:#0f1722; --panel:#172231; --panel2:#111a26; --line:#263649;
+  --text:#e9eef7; --muted:#93a4b8; --brand:#f5b642; --brand2:#ffd36a;
+  --green:#33d69f; --red:#ff5c7a; --blue:#58a6ff;
+}
+*{box-sizing:border-box;font-family:Inter,Arial,sans-serif}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--text)}
+a{text-decoration:none;color:inherit}
+button{border:0;border-radius:10px;padding:10px 14px;font-weight:800;cursor:pointer}
+input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#0b111b;color:var(--text);outline:none}
+textarea{min-height:72px;resize:vertical}
+label{display:block;margin:12px 0 6px;color:var(--muted);font-size:13px;font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:700}
+.app{display:grid;grid-template-columns:260px 1fr;min-height:100vh}
+.sidebar{background:#0b111b;border-right:1px solid var(--line);padding:18px;position:sticky;top:0;height:100vh}
+.brand{display:flex;gap:12px;align-items:center;margin-bottom:24px}
+.logo{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--brand),#ff7b00);display:grid;place-items:center;color:#111;font-weight:900}
+.brand strong{display:block;font-size:19px}.brand span{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.nav{display:grid;gap:8px}.nav a{padding:12px 14px;border-radius:12px;color:var(--muted);font-weight:800}
+.nav a:hover,.nav a.active{background:#172231;color:#fff}
+.main{padding:24px;max-width:1500px;width:100%;margin:0 auto}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
+.topbar h1{margin:0;font-size:28px}.topbar p{margin:6px 0 0;color:var(--muted)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 16px 40px rgba(0,0,0,.18)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+.grid5{grid-template-columns:repeat(5,1fr)}
+.metric span{color:var(--muted);font-size:12px;font-weight:800}.metric strong{display:block;margin-top:8px;font-size:24px;color:var(--brand2)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.section{margin-top:18px}
+.primary{background:var(--brand);color:#111}.secondary{background:#202c3d;color:#fff;border:1px solid var(--line)}.success{background:rgba(51,214,159,.14);color:var(--green);border:1px solid rgba(51,214,159,.35)}.danger{background:rgba(255,92,122,.13);color:var(--red);border:1px solid rgba(255,92,122,.35)}
+.muted{color:var(--muted)}.pending{color:var(--brand2)}.approved,.positive{color:var(--green)}.rejected,.negative{color:var(--red)}
+.actions{display:flex;gap:8px;flex-wrap:wrap}.filters{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end;margin-bottom:16px}
+.message{margin-top:12px;padding:12px;border-radius:12px;display:none}.message.ok{display:block;background:rgba(51,214,159,.12);border:1px solid rgba(51,214,159,.35);color:var(--green)}.message.err{display:block;background:rgba(255,92,122,.12);border:1px solid rgba(255,92,122,.35);color:var(--red)}
+.badge{display:inline-flex;padding:5px 9px;border-radius:999px;background:#0b111b;border:1px solid var(--line);font-size:12px;font-weight:900}
+@media(max-width:1000px){.app{grid-template-columns:1fr}.sidebar{position:relative;height:auto}.grid,.grid5,.row2,.filters{grid-template-columns:1fr}.topbar{align-items:flex-start;flex-direction:column;gap:10px}}
+</style></head><body><script src="./js/admin-auth.js"></script><div class="app"><script src="./js/storage.js"></script><script>
+const ADMIN_ID="admin_owner_demo";
+function fmt(a,c="EUR"){return Number(a||0).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" "+c}
+function users(){return getUsers()}
+function deps(){return []}
+function wds(){try{const data=apiGetSync("/api/admin/withdrawals");return data.withdrawals||[]}catch(e){console.warn("withdrawals_fetch_failed",e);return[]}}
+function userName(u){return u?`${u.firstName||""} ${u.lastName||""}`.trim()||u.email:"Kullanıcı bulunamadı"}
+function nav(active){return `
+<div class="sidebar">
+  <a class="brand" href="./admin.html"><img src="./assets/esnaf-casino-logo.png" alt="Esnaf Casino" style="height:48px;max-width:210px;object-fit:contain;"></a>
+  <nav class="nav">
+    <a class="${active==='dashboard'?'active':''}" href="./admin.html">Dashboard</a>
+    <a class="${active==='deposits'?'active':''}" href="./admin-deposits.html">Yatırım Onayları</a>
+    <a class="${active==='withdrawals'?'active':''}" href="./admin-withdrawals.html">Çekim Onayları</a>
+    <a class="${active==='users'?'active':''}" href="./admin-users.html">Üyeler</a>
+    <a class="${active==='transactions'?'active':''}" href="./admin-transactions.html">Oyun / Wallet Geçmişi</a>
+  </nav>
+</div>`}
+function metricsHtml(){
+ const us=users(), ws=wds();
+ return `<div class="grid grid5">
+ <div class="card metric"><span>Toplam Üye</span><strong>${us.length}</strong></div>
+ <div class="card metric"><span>Aktif Üye</span><strong>${us.filter(u=>u.status==="active").length}</strong></div>
+ <div class="card metric"><span>Bekleyen Yatırım</span><strong>-</strong></div>
+ <div class="card metric"><span>Bekleyen Çekim</span><strong>${ws.filter(w=>w.status==="pending").length}</strong></div>
+ <div class="card metric"><span>Toplam Çekim Talebi</span><strong>${ws.length}</strong></div>
+ </div>`
+}
+function statusCls(s){return s==="approved"?"approved":s==="rejected"?"rejected":"pending"}
+function safe(v){return String(v??"-").replace(/[<>&"]/g,m=>({"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[m]))}
+document.write(nav("withdrawals"));</script><main class="main">
+<div class="topbar"><div><h1>Çekim Onayları</h1><p>Kullanıcı withdraw taleplerini kontrol et.</p></div><button class="secondary" onclick="render()">Yenile</button></div>
+<div id="metrics"></div>
+<section class="card"><table><thead><tr><th>Tarih</th><th>Kullanıcı</th><th>Yöntem</th><th>Tutar</th><th>Hedef</th><th>Durum</th><th>Withdrawal ID</th><th>Aksiyon</th></tr></thead><tbody id="tbody"></tbody></table></section>
+</main></div><script>
+function approveWithdrawal(id){
+ try{
+   const data=apiPostSync(`/api/admin/withdrawals/${encodeURIComponent(id)}/approve`,{adminId:ADMIN_ID});
+   alert(`Çekim onaylandı. Yeni bakiye: ${fmt(data.balance)}`);
+   render();
+ }catch(e){alert("Onay hatası: "+e.message)}
+}
+function rejectWithdrawal(id){
+ const reason=prompt("Reddetme sebebi yaz:");
+ if(reason===null)return;
+ try{
+   apiPostSync(`/api/admin/withdrawals/${encodeURIComponent(id)}/reject`,{reason:reason||"No reason",adminId:ADMIN_ID});
+   render();
+ }catch(e){alert("Red hatası: "+e.message)}
+}
+function render(){
+ document.getElementById("metrics").innerHTML=metricsHtml();
+ const us=users();
+ const rows=wds().sort((a,b)=>new Date(b.createdAt)-new Date(a.createdAt)).map(w=>{
+   const u=us.find(x=>x.userId===w.userId);
+   const act=w.status==="pending"?`<div class="actions"><button class="success" onclick="approveWithdrawal('${w.withdrawalId}')">Onayla</button><button class="danger" onclick="rejectWithdrawal('${w.withdrawalId}')">Reddet</button></div>`:`<span class="muted">Tamamlandı</span>`;
+   return `<tr><td>${new Date(w.createdAt).toLocaleString("tr-TR")}</td><td><a href="./admin-user-detail.html?userId=${encodeURIComponent(w.userId)}"><strong>${safe(userName(u))}</strong></a><br><span class="muted">${safe(w.email)}</span><br><span class="muted">${safe(w.userId)}</span></td><td>${safe(w.method)}</td><td>${fmt(w.amount,w.currency)}</td><td>${safe(w.target)}</td><td class="${statusCls(w.status)}">${safe(w.status)}</td><td>${safe(w.withdrawalId)}</td><td>${act}</td></tr>`
+ }).join("");
+ document.getElementById("tbody").innerHTML=rows||`<tr><td colspan="8" class="muted">Çekim talebi yok.</td></tr>`;
+}
+render();
+</script></body></html>

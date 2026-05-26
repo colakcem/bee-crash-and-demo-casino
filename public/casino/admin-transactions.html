@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8"/>
+<title>Esnaf Casino - Oyun / Wallet Geçmişi</title>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<style>
+:root{
+  --bg:#0f1722; --panel:#172231; --panel2:#111a26; --line:#263649;
+  --text:#e9eef7; --muted:#93a4b8; --brand:#f5b642; --brand2:#ffd36a;
+  --green:#33d69f; --red:#ff5c7a; --blue:#58a6ff;
+}
+*{box-sizing:border-box;font-family:Inter,Arial,sans-serif}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--text)}
+a{text-decoration:none;color:inherit}
+button{border:0;border-radius:10px;padding:10px 14px;font-weight:800;cursor:pointer}
+input,select{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#0b111b;color:var(--text);outline:none}
+label{display:block;margin:12px 0 6px;color:var(--muted);font-size:13px;font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:700}
+.app{display:grid;grid-template-columns:260px 1fr;min-height:100vh}
+.sidebar{background:#0b111b;border-right:1px solid var(--line);padding:18px;position:sticky;top:0;height:100vh}
+.brand{display:flex;gap:12px;align-items:center;margin-bottom:24px}
+.nav{display:grid;gap:8px}.nav a{padding:12px 14px;border-radius:12px;color:var(--muted);font-weight:800}
+.nav a:hover,.nav a.active{background:#172231;color:#fff}
+.main{padding:24px;max-width:1500px;width:100%;margin:0 auto}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
+.topbar h1{margin:0;font-size:28px}.topbar p{margin:6px 0 0;color:var(--muted)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 16px 40px rgba(0,0,0,.18)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+.metric span{color:var(--muted);font-size:12px;font-weight:800}.metric strong{display:block;margin-top:8px;font-size:24px;color:var(--brand2)}
+.primary{background:var(--brand);color:#111}.secondary{background:#202c3d;color:#fff;border:1px solid var(--line)}
+.muted{color:var(--muted)}.positive{color:var(--green)}.negative{color:var(--red)}.pending{color:var(--brand2)}.approved{color:var(--green)}.rejected{color:var(--red)}
+.actions{display:flex;gap:8px;flex-wrap:wrap}.filters{display:grid;grid-template-columns:220px 1fr auto;gap:12px;align-items:end;margin-bottom:16px}
+.badge{display:inline-flex;padding:5px 9px;border-radius:999px;background:#0b111b;border:1px solid var(--line);font-size:12px;font-weight:900}
+.errorBox{display:none;margin-bottom:16px;padding:12px;border-radius:12px;background:rgba(255,92,122,.12);border:1px solid rgba(255,92,122,.35);color:#ff9ab0}
+.tableWrap{overflow:auto}
+@media(max-width:1000px){.app{grid-template-columns:1fr}.sidebar{position:relative;height:auto}.grid,.filters{grid-template-columns:1fr}.topbar{align-items:flex-start;flex-direction:column;gap:10px}}
+</style>
+</head>
+<body>
+  <script src="./js/admin-auth.js"></script>
+<div class="app">
+<script src="./js/storage.js"></script>
+<script>
+function nav(active){return `
+<div class="sidebar">
+  <a class="brand" href="./admin.html"><img src="./assets/esnaf-casino-logo.png" alt="Esnaf Casino" style="height:48px;max-width:210px;object-fit:contain;"></a>
+  <nav class="nav">
+    <a class="${active==='dashboard'?'active':''}" href="./admin.html">Dashboard</a>
+    <a class="${active==='deposits'?'active':''}" href="./admin-deposits.html">Yatırım Onayları</a>
+    <a class="${active==='withdrawals'?'active':''}" href="./admin-withdrawals.html">Çekim Onayları</a>
+    <a class="${active==='users'?'active':''}" href="./admin-users.html">Üyeler</a>
+    <a class="${active==='transactions'?'active':''}" href="./admin-transactions.html">Oyun / Wallet Geçmişi</a>
+  </nav>
+</div>`}
+document.write(nav("transactions"));
+</script>
+
+<main class="main">
+  <div class="topbar">
+    <div>
+      <h1>Oyun / Wallet Geçmişi</h1>
+      <p>Backend journal, yatırım ve çekim hareketleri tek ekranda.</p>
+    </div>
+    <button class="secondary" onclick="loadAll()">Yenile</button>
+  </div>
+
+  <div id="errorBox" class="errorBox"></div>
+
+  <div class="grid">
+    <div class="card metric"><span>Toplam Deposit Onay</span><strong id="td">0.00 EUR</strong></div>
+    <div class="card metric"><span>Toplam Withdraw Rezerv</span><strong id="tw">0.00 EUR</strong></div>
+    <div class="card metric"><span>Toplam Bet</span><strong id="tb">0.00 EUR</strong></div>
+    <div class="card metric"><span>Toplam Cashout</span><strong id="tc">0.00 EUR</strong></div>
+  </div>
+
+  <section class="card">
+    <div class="filters">
+      <div>
+        <label>Transaction Type</label>
+        <select id="type">
+          <option value="all">Tümü</option>
+          <option value="deposit">deposit</option>
+          <option value="withdrawal">withdrawal</option>
+          <option value="bet">bet</option>
+          <option value="cashout">cashout</option>
+          <option value="rollback">rollback</option>
+          <option value="other">other</option>
+        </select>
+      </div>
+      <div>
+        <label>User ID / Email / Reference / Round</label>
+        <input id="search" placeholder="ara">
+      </div>
+      <button class="secondary" onclick="clearFilters()">Temizle</button>
+    </div>
+
+    <div class="tableWrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Tarih</th>
+            <th>Type</th>
+            <th>Kullanıcı</th>
+            <th>Tutar</th>
+            <th>Balance After</th>
+            <th>Source</th>
+            <th>Reference</th>
+            <th>Açıklama</th>
+          </tr>
+        </thead>
+        <tbody id="tbody"><tr><td colspan="8" class="muted">Yükleniyor...</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+</div>
+
+<script>
+let allUsers=[];
+let allDeposits=[];
+let allWithdrawals=[];
+let allJournal=[];
+let allRows=[];
+
+function fmt(a,c="EUR"){return Number(a||0).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" "+c}
+function safe(v){return String(v??"-").replace(/[<>&"]/g,m=>({"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[m]))}
+function showErr(msg){const e=document.getElementById("errorBox");e.style.display="block";e.textContent=msg}
+function clearErr(){const e=document.getElementById("errorBox");e.style.display="none";e.textContent=""}
+function userName(u){return u?`${u.firstName||""} ${u.lastName||""}`.trim() || u.email:"Kullanıcı bulunamadı"}
+function findUser(userId, email){return allUsers.find(u=>u.userId===userId) || allUsers.find(u=>u.email===email) || null}
+
+async function apiGet(path){
+  const res=await fetch(`${CASINO_API_BASE}${path}`);
+  const json=await res.json().catch(()=>({}));
+  if(!res.ok||json.ok===false) throw new Error(json.message||json.errorCode||`HTTP ${res.status}`);
+  return json.data || json;
+}
+
+function normalizeJournalType(t){
+  const raw=String(t||"").toLowerCase();
+  if(raw.includes("deposit")) return "deposit";
+  if(raw.includes("withdraw")) return "withdrawal";
+  if(raw.includes("cashout") || raw.includes("win")) return "cashout";
+  if(raw.includes("bet")) return "bet";
+  if(raw.includes("rollback")) return "rollback";
+  return "other";
+}
+
+function normalizeJournalEntry(e){
+  const amount=Number(e.amount ?? e.delta ?? e.netAmount ?? 0);
+  const userId=e.userId || e.playerId || e.operatorPlayerId || "";
+  const email=e.email || "";
+  return {
+    id:e.id || e.transactionId || e.referenceId || e.roundId || "",
+    createdAt:e.createdAt || e.timestamp || e.time || "",
+    type: normalizeJournalType(e.type),
+    rawType:e.type || "-",
+    userId,
+    email,
+    amount,
+    currency:e.currency || "EUR",
+    balanceAfter:e.balanceAfter ?? e.afterBalance ?? e.walletBalance ?? null,
+    source:e.source || "journal",
+    referenceId:e.referenceId || e.transactionId || e.id || e.roundId || "-",
+    roundId:e.roundId || "",
+    description:e.description || e.message || e.errorCode || "-"
+  };
+}
+
+function depositRows(){
+  return allDeposits.map(d=>({
+    id:d.depositId,
+    createdAt:d.approvedAt || d.rejectedAt || d.createdAt,
+    type:"deposit",
+    rawType:`deposit_${d.status}`,
+    userId:d.userId,
+    email:d.email,
+    amount:Number(d.status==="approved"?d.amount:0),
+    displayAmount:Number(d.amount||0),
+    currency:d.currency||"EUR",
+    balanceAfter:d.balanceAfter ?? null,
+    source:"casino-deposits",
+    referenceId:d.depositId,
+    description:`${d.method || "-"} · ${d.status}${d.rejectReason ? " · " + d.rejectReason : ""}`
+  }));
+}
+
+function withdrawalRows(){
+  return allWithdrawals.map(w=>({
+    id:w.withdrawalId,
+    createdAt:w.approvedAt || w.rejectedAt || w.createdAt,
+    type:"withdrawal",
+    rawType:`withdrawal_${w.status}`,
+    userId:w.userId,
+    email:w.email,
+    amount:-Math.abs(Number(w.amount||0)),
+    displayAmount:-Math.abs(Number(w.amount||0)),
+    currency:w.currency||"EUR",
+    balanceAfter:w.balanceAfter ?? null,
+    source:"casino-withdrawals",
+    referenceId:w.withdrawalId,
+    description:`${w.method || "-"} · ${w.status} · ${w.target || "-"}${w.rejectReason ? " · " + w.rejectReason : ""}`
+  }));
+}
+
+function buildRows(){
+  const journalRows=allJournal.map(normalizeJournalEntry);
+  allRows=[...journalRows, ...depositRows(), ...withdrawalRows()]
+    .sort((a,b)=>new Date(b.createdAt||0)-new Date(a.createdAt||0));
+}
+
+function renderTotals(){
+  const depositTotal=allDeposits.filter(d=>d.status==="approved").reduce((s,d)=>s+Number(d.amount||0),0);
+  const withdrawalTotal=allWithdrawals.filter(w=>w.status==="approved"||w.status==="pending").reduce((s,w)=>s+Number(w.amount||0),0);
+  const betTotal=allJournal.map(normalizeJournalEntry).filter(t=>t.type==="bet").reduce((s,t)=>s+Math.abs(Number(t.amount||0)),0);
+  const cashoutTotal=allJournal.map(normalizeJournalEntry).filter(t=>t.type==="cashout").reduce((s,t)=>s+Math.max(0,Number(t.amount||0)),0);
+  document.getElementById("td").textContent=fmt(depositTotal);
+  document.getElementById("tw").textContent=fmt(withdrawalTotal);
+  document.getElementById("tb").textContent=fmt(betTotal);
+  document.getElementById("tc").textContent=fmt(cashoutTotal);
+}
+
+function clearFilters(){
+  document.getElementById("type").value="all";
+  document.getElementById("search").value="";
+  renderList();
+}
+
+function renderList(){
+  const typ=document.getElementById("type").value;
+  const q=document.getElementById("search").value.trim().toLowerCase();
+
+  const list=allRows.filter(t=>{
+    const hay=`${t.rawType} ${t.type} ${t.userId} ${t.email} ${t.referenceId} ${t.roundId} ${t.description}`.toLowerCase();
+    return (typ==="all"||t.type===typ) && (!q||hay.includes(q));
+  });
+
+  document.getElementById("tbody").innerHTML=list.map(t=>{
+    const u=findUser(t.userId,t.email);
+    const shownAmount=t.displayAmount ?? t.amount;
+    const amountCls=Number(shownAmount)<0?"negative":Number(shownAmount)>0?"positive":"muted";
+    return `<tr>
+      <td>${t.createdAt?new Date(t.createdAt).toLocaleString("tr-TR"):"-"}</td>
+      <td><b>${safe(t.rawType)}</b><br><span class="badge">${safe(t.type)}</span></td>
+      <td><a href="./admin-user-detail.html?userId=${encodeURIComponent(t.userId||"")}"><b>${safe(userName(u))}</b></a><br><span class="muted">${safe(t.email||u?.email||"-")}</span><br><span class="muted">${safe(t.userId||"-")}</span></td>
+      <td class="${amountCls}">${fmt(shownAmount,t.currency||"EUR")}</td>
+      <td>${t.balanceAfter==null?'<span class="muted">-</span>':fmt(t.balanceAfter,t.currency||"EUR")}</td>
+      <td>${safe(t.source)}</td>
+      <td>${safe(t.referenceId||t.roundId||"-")}</td>
+      <td>${safe(t.description||"-")}</td>
+    </tr>`;
+  }).join("") || `<tr><td colspan="8" class="muted">Transaction bulunamadı.</td></tr>`;
+}
+
+async function loadAll(){
+  try{
+    clearErr();
+    const [usersData, depositsData, withdrawalsData, journalData]=await Promise.all([
+      apiGet("/api/admin/users"),
+      apiGet("/api/admin/deposits"),
+      apiGet("/api/admin/withdrawals"),
+      apiGet("/internal/journal?limit=500")
+    ]);
+
+    allUsers=usersData.users || [];
+    allDeposits=depositsData.deposits || [];
+    allWithdrawals=withdrawalsData.withdrawals || [];
+    allJournal=journalData.entries || [];
+
+    buildRows();
+    renderTotals();
+    renderList();
+  }catch(e){
+    showErr("Backend transaction datası alınamadı: " + e.message);
+    document.getElementById("tbody").innerHTML=`<tr><td colspan="8" class="muted">Veri alınamadı.</td></tr>`;
+  }
+}
+
+document.getElementById("type").addEventListener("change",renderList);
+document.getElementById("search").addEventListener("input",renderList);
+loadAll();
+</script>
+</body>
+</html>

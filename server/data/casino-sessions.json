@@ -1,0 +1,155 @@
+[
+  {
+    "sessionId": "sess_1778789475038_334e14fb",
+    "userId": "usr_1778789467557_8b6cfe52",
+    "loginId": "login_1778789467558_4ba967f8",
+    "email": "deneme_3@gmail.com",
+    "role": "user",
+    "createdAt": "2026-05-14T20:11:15.038Z",
+    "lastSeenAt": "2026-05-14T20:55:35.829Z"
+  },
+  {
+    "sessionId": "sess_1778789841877_e898a0cb",
+    "userId": "usr_1778789467557_8b6cfe52",
+    "loginId": "login_1778789467558_4ba967f8",
+    "email": "deneme_3@gmail.com",
+    "role": "user",
+    "createdAt": "2026-05-14T20:17:21.877Z",
+    "lastSeenAt": "2026-05-14T20:28:45.969Z"
+  },
+  {
+    "sessionId": "sess_1778792063543_a3b8feee",
+    "userId": "usr_1778789467557_8b6cfe52",
+    "loginId": "login_1778789467558_4ba967f8",
+    "email": "deneme_3@gmail.com",
+    "role": "user",
+    "createdAt": "2026-05-14T20:54:23.543Z",
+    "lastSeenAt": "2026-05-14T20:56:48.853Z"
+  },
+  {
+    "sessionId": "sess_1778793587050_c7c6e8f8",
+    "userId": "usr_1778793576790_5fbea080",
+    "loginId": "login_1778793576790_9d212557",
+    "email": "deneme_2@gmail.com",
+    "role": "user",
+    "createdAt": "2026-05-14T21:19:47.050Z",
+    "lastSeenAt": "2026-05-14T21:26:35.435Z"
+  },
+  {
+    "sessionId": "sess_1778794066110_5140237e",
+    "userId": "usr_1778794056084_9f5b24a6",
+    "loginId": "login_1778794056084_58db6cb9",
+    "email": "deneme_1@gmail.com",
+    "role": "user",
+    "createdAt": "2026-05-14T21:27:46.110Z",
+    "lastSeenAt": "2026-05-14T21:27:48.828Z"
+  },
+  {
+    "sessionId": "sess_1778794161603_1ec6ee0d",
+    "userId": "usr_1778794147586_a2160a90",
+    "loginId": "login_1778794147586_d75972d3",
+    "email": "deneme_4@gmail.com",
+    "role": "user",
+    "createdAt": "2026-05-14T21:29:21.603Z",
+    "lastSeenAt": "2026-05-14T21:30:00.775Z"
+  },
+  {
+    "sessionId": "sess_1778794262182_89d1b5de",
+    "userId": "usr_1778794249366_8e069f14",
+    "loginId": "login_1778794249366_a29cde58",
+    "email": "deneme_5@gmail.com",
+    "role": "user",
+    "createdAt": "2026-05-14T21:31:02.182Z",
+    "lastSeenAt": "2026-05-14T21:31:04.310Z"
+  },
+  {
+    "sessionId": "sess_1778798872733_2ad5717f",
+    "userId": "usr_1778789467557_8b6cfe52",
+    "loginId": "login_1778789467558_4ba967f8",
+    "email": "deneme_3@gmail.com",
+    "role": "user",
+    "createdAt": "2026-05-14T22:47:52.733Z",
+    "lastSeenAt": "2026-05-14T22:47:56.168Z"
+  },
+  {
+    "sessionId": "sess_1778883194772_2f2c7159",
+    "userId": "usr_1778794249366_8e069f14",
+    "loginId": "login_1778794249366_a29cde58",
+    "email": "deneme_5@gmail.com",
+    "role": "user",
+    "createdAt": "2026-05-15T22:13:14.772Z",
+    "lastSeenAt": "2026-05-15T22:13:20.788Z"
+  },
+  {
+    "sessionId": "sess_1778883295161_ead37f50",
+    "userId": "usr_1778794249366_8e069f14",
+    "loginId": "login_1778794249366_a29cde58",
+    "email": "deneme_5@gmail.com",
+    "role": "user",
+    "createdAt": "2026-05-15T22:14:55.161Z",
+    "lastSeenAt": "2026-05-15T23:26:06.257Z"
+  },
+  {
+    "sessionId": "sess_1778887259752_86e551db",
+    "userId": "usr_1778887200686_07d9191b",
+    "loginId": "login_1778887200686_02cbdc9f",
+    "email": "cat@gmail.com",
+    "role": "user",
+    "createdAt": "2026-05-15T23:20:59.752Z",
+    "lastSeenAt": "2026-05-15T23:20:59.752Z"
+  },
+  {
+    "sessionId": "sess_1778887260636_fd83d3db",
+    "userId": "usr_1778887200686_07d9191b",
+    "loginId": "login_1778887200686_02cbdc9f",
+    "email": "cat@gmail.com",
+    "role": "user",
+    "createdAt": "2026-05-15T23:21:00.636Z",
+    "lastSeenAt": "2026-05-15T23:21:00.636Z"
+  },
+  {
+    "sessionId": "sess_1778887260935_f61ecece",
+    "userId": "usr_1778887200686_07d9191b",
+    "loginId": "login_1778887200686_02cbdc9f",
+    "email": "cat@gmail.com",
+    "role": "user",
+    "createdAt": "2026-05-15T23:21:00.935Z",
+    "lastSeenAt": "2026-05-15T23:21:00.935Z"
+  },
+  {
+    "sessionId": "sess_1778887261202_fcce3cd8",
+    "userId": "usr_1778887200686_07d9191b",
+    "loginId": "login_1778887200686_02cbdc9f",
+    "email": "cat@gmail.com",
+    "role": "user",
+    "createdAt": "2026-05-15T23:21:01.202Z",
+    "lastSeenAt": "2026-05-15T23:21:57.741Z"
+  },
+  {
+    "sessionId": "sess_1778930189851_09a87a84",
+    "userId": "usr_1778930138885_bf9339c5",
+    "loginId": "login_1778930138885_490763d5",
+    "email": "roseino@hotmail.com",
+    "role": "user",
+    "createdAt": "2026-05-16T11:16:29.851Z",
+    "lastSeenAt": "2026-05-16T11:17:34.218Z"
+  },
+  {
+    "sessionId": "sess_1778937846367_6d732c56",
+    "userId": "usr_1778794249366_8e069f14",
+    "loginId": "login_1778794249366_a29cde58",
+    "email": "deneme_5@gmail.com",
+    "role": "user",
+    "createdAt": "2026-05-16T13:24:06.367Z",
+    "lastSeenAt": "2026-05-16T13:26:31.373Z"
+  },
+  {
+    "sessionId": "sess_1778938432517_f813c7ab",
+    "userId": "usr_1778789467557_8b6cfe52",
+    "loginId": "login_1778789467558_4ba967f8",
+    "email": "deneme_3@gmail.com",
+    "role": "user",
+    "createdAt": "2026-05-16T13:33:52.517Z",
+    "lastSeenAt": "2026-05-16T13:33:57.774Z"
+  }
+]

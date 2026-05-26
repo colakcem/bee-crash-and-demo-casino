@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Bee Provider Admin</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin:0; font-family:Arial,sans-serif; background:#0f172a; color:#e5e7eb; padding:22px; }
+    h1 { color:#facc15; margin:0 0 8px; }
+    h2 { margin:0 0 14px; }
+    .topbar { display:flex; justify-content:space-between; align-items:center; margin-bottom:18px; }
+    .tabs { display:flex; gap:10px; margin:18px 0; }
+    .tab { background:#020617; color:#e5e7eb; border:1px solid #334155; padding:10px 14px; border-radius:10px; cursor:pointer; font-weight:bold; }
+    .tab.active { background:#facc15; color:#111827; }
+    .badge { background:#064e3b; color:#a7f3d0; padding:7px 12px; border-radius:999px; font-size:13px; font-weight:bold; }
+    .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+    .card { background:#111827; border:1px solid #334155; border-radius:16px; padding:16px; }
+    .wide { grid-column:span 2; }
+    button { background:#facc15; border:0; padding:9px 13px; border-radius:9px; cursor:pointer; font-weight:bold; color:#111827; }
+    input, select { padding:9px; border-radius:9px; border:1px solid #475569; background:#020617; color:white; width:70%; }
+    pre { background:#020617; padding:12px; border-radius:10px; overflow:auto; max-height:330px; border:1px solid #1e293b; }
+    .stats { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-bottom:16px; }
+    .stat { background:#020617; border:1px solid #1e293b; border-radius:14px; padding:14px; }
+    .label { color:#94a3b8; font-size:12px; margin-bottom:6px; }
+    .value { font-size:24px; font-weight:bold; }
+    .row { display:flex; gap:10px; align-items:center; margin-bottom:12px; flex-wrap:wrap; }
+    .pill { background:#020617; border:1px solid #334155; border-radius:999px; padding:7px 10px; font-size:13px; }
+    .muted { color:#94a3b8; }
+    .success { color:#86efac; }
+    .error { color:#fca5a5; }
+    table { width:100%; border-collapse:collapse; margin-top:10px; font-size:13px; }
+    th,td { border-bottom:1px solid #1e293b; padding:9px; text-align:left; vertical-align:top; }
+    th { color:#facc15; }
+    .page { display:none; }
+    .page.active { display:block; }
+    @media(max-width:950px){ .grid{grid-template-columns:1fr;} .wide{grid-column:span 1;} .stats{grid-template-columns:repeat(2,1fr);} }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div>
+      <h1>🐝 Bee Provider Admin Panel</h1>
+      <div class="muted">Operator dashboard · live monitoring · test console</div>
+    </div>
+    <div class="badge" id="refreshBadge">🔄 Auto refresh: 1.5s</div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="showPage('dashboard')">📊 Dashboard</button>
+    <button class="tab" onclick="showPage('testConsole')">🧪 Test Console</button>
+  </div>
+
+  <section id="dashboard" class="page active">
+    <div class="stats">
+      <div class="stat"><div class="label">System</div><div class="value" id="systemStatus">-</div></div>
+      <div class="stat"><div class="label">Round Status</div><div class="value" id="roundStatus">-</div></div>
+      <div class="stat"><div class="label">Current X</div><div class="value" id="currentX">-</div></div>
+      <div class="stat"><div class="label">Selected Balance</div><div class="value" id="selectedBalance">-</div></div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h2>Active Players</h2>
+        <div class="row">
+          <select id="playerSelect" onchange="selectPlayerFromDropdown()"></select>
+          <button onclick="loadActivePlayers()">Refresh</button>
+        </div>
+        <div id="activePlayersSummary" class="muted"></div>
+        <table>
+          <thead><tr><th>Player</th><th>Balance</th><th>Last Seen</th><th>Active</th></tr></thead>
+          <tbody id="activePlayersTable"></tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h2>Live Round</h2>
+        <button onclick="loadRound()">Refresh</button>
+        <div style="margin-top:12px" id="liveRoundView"></div>
+        <pre id="roundRaw"></pre>
+      </div>
+
+      <div class="card wide">
+        <h2>Player History</h2>
+        <div class="row">
+          <input id="playerId" value="test-player-1" />
+          <button onclick="loadPlayer()">Load</button>
+        </div>
+        <div id="playerSummary"></div>
+        <table>
+          <thead><tr><th>Type</th><th>Amount</th><th>Tx / Idempotency</th><th>Time</th></tr></thead>
+          <tbody id="walletTxTable"></tbody>
+        </table>
+        <details style="margin-top:12px"><summary>Raw player JSON</summary><pre id="playerRaw"></pre></details>
+      </div>
+
+      <div class="card">
+        <h2>Transaction Lookup</h2>
+        <div class="row">
+          <input id="txId" placeholder="transaction id" />
+          <button onclick="loadTransaction()">Search</button>
+        </div>
+        <div id="transactionSummary"></div>
+        <pre id="transactionRaw"></pre>
+      </div>
+
+      <div class="card">
+        <h2>Round Lookup</h2>
+        <div class="row">
+          <input id="roundId" placeholder="round id" />
+          <button onclick="loadRoundById()">Search</button>
+        </div>
+        <div id="roundSummary"></div>
+        <pre id="roundLookupRaw"></pre>
+      </div>
+    </div>
+  </section>
+
+  <section id="testConsole" class="page">
+    <div class="grid">
+      <div class="card">
+        <h2>🧪 Test Bet</h2>
+        <div class="row">
+          <input id="testPlayerId" value="test-player-1" />
+          <input id="testBetAmount" type="number" value="10" style="width:160px" />
+        </div>
+        <button onclick="testBet()">Place Test Bet</button>
+        <div class="muted" style="margin-top:10px">
+          Bet only works when round status is <b>betting</b>.
+        </div>
+        <pre id="testBetResult"></pre>
+      </div>
+
+      <div class="card">
+        <h2>💸 Test Cashout</h2>
+        <div class="row">
+          <input id="cashoutPlayerId" value="test-player-1" />
+          <input id="cashoutRoundId" placeholder="round id" />
+        </div>
+        <button onclick="testCashout()">Cashout Test Bet</button>
+        <div class="muted" style="margin-top:10px">
+          Cashout only works when round status is <b>playing</b>. Key auto-generated.
+        </div>
+        <pre id="testCashoutResult"></pre>
+      </div>
+
+      <div class="card wide">
+        <h2>🎮 Test Console Live Round</h2>
+        <button onclick="fillCurrentRound()">Use Current Round</button>
+        <div id="testRoundInfo" style="margin-top:12px"></div>
+        <pre id="testRoundRaw"></pre>
+      </div>
+    </div>
+  </section>
+
+<script>
+const API = "http://localhost:8080";
+let selectedPlayerId = "test-player-1";
+let lastRound = null;
+
+function showPage(id) {
+  document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+  document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  event.target.classList.add("active");
+}
+
+async function get(path) {
+  try { const res = await fetch(API + path); return await res.json(); }
+  catch (err) { return { ok:false, error:String(err) }; }
+}
+
+async function post(path, body) {
+  try {
+    const res = await fetch(API + path, {
+      method:"POST",
+      headers:{ "Content-Type":"application/json" },
+      body:JSON.stringify(body)
+    });
+    return await res.json();
+  } catch (err) {
+    return { ok:false, error:String(err) };
+  }
+}
+
+function unwrap(json){ return json?.data ?? json; }
+function pretty(data){ return JSON.stringify(data, null, 2); }
+function fmtMoney(n){ return typeof n === "number" ? `${n.toFixed(2)} €` : "-"; }
+function fmtTime(x){ if(!x) return "-"; const d = new Date(x); return Number.isNaN(d.getTime()) ? "-" : d.toLocaleString(); }
+
+async function loadHealth() {
+  const json = await get("/health");
+  const data = unwrap(json);
+  const el = document.getElementById("systemStatus");
+  el.textContent = data?.status || "error";
+  el.className = data?.status === "ok" ? "value success" : "value error";
+}
+
+async function loadActivePlayers() {
+  const json = await get("/provider/active-players");
+  const data = unwrap(json);
+  const players = data?.activePlayers || data?.players || [];
+  const select = document.getElementById("playerSelect");
+  const table = document.getElementById("activePlayersTable");
+  select.innerHTML = "";
+  table.innerHTML = "";
+
+  if (!players.length) {
+    select.innerHTML = `<option value="${selectedPlayerId}">${selectedPlayerId}</option>`;
+    table.innerHTML = `<tr><td colspan="4" class="muted">No active players found.</td></tr>`;
+    document.getElementById("activePlayersSummary").textContent = "No active players in last 30 seconds.";
+    return;
+  }
+
+  for (const p of players) {
+    const pid = p.playerId || p.id;
+    const opt = document.createElement("option");
+    opt.value = pid;
+    opt.textContent = pid;
+    if (pid === selectedPlayerId) opt.selected = true;
+    select.appendChild(opt);
+
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td><button onclick="selectPlayer('${pid}')">${pid}</button></td>
+      <td>${fmtMoney(p.balance)}</td>
+      <td>${fmtTime(p.lastSeenAt || p.lastSeen || p.updatedAt)}</td>
+      <td>${p.active === false ? "⚪ inactive" : "🟢 active"}</td>
+    `;
+    table.appendChild(tr);
+  }
+
+  document.getElementById("activePlayersSummary").textContent =
+    `${players.length} player(s) returned by active player endpoint.`;
+}
+
+function selectPlayer(pid) {
+  selectedPlayerId = pid;
+  document.getElementById("playerId").value = pid;
+  document.getElementById("testPlayerId").value = pid;
+  document.getElementById("cashoutPlayerId").value = pid;
+  loadRound();
+  loadPlayer();
+}
+
+function selectPlayerFromDropdown() {
+  const pid = document.getElementById("playerSelect").value;
+  if (pid) selectPlayer(pid);
+}
+
+async function loadRound() {
+  const pid = document.getElementById("playerId").value || selectedPlayerId;
+  selectedPlayerId = pid;
+
+  const json = await get(`/api/round?playerId=${encodeURIComponent(pid)}`);
+  const data = unwrap(json);
+  document.getElementById("roundRaw").textContent = pretty(json);
+
+  if (!json.ok) return;
+
+  lastRound = data;
+  document.getElementById("roundStatus").textContent = data.status || "-";
+  document.getElementById("currentX").textContent =
+    typeof data.currentX === "number" ? `${data.currentX.toFixed(2)}x` : "-";
+
+  document.getElementById("liveRoundView").innerHTML = `
+    <div class="row">
+      <span class="pill">Status: ${data.status}</span>
+      <span class="pill">Round: ${data.roundId}</span>
+      <span class="pill">Current X: ${typeof data.currentX === "number" ? data.currentX.toFixed(2) : "-"}</span>
+    </div>
+    <div class="muted">Fair hash: ${data.fair?.serverSeedHash || "-"}</div>
+    <div class="muted">Last 10: ${(data.last10 || []).join(", ")}</div>
+  `;
+
+  document.getElementById("testRoundRaw").textContent = pretty(json);
+  document.getElementById("testRoundInfo").innerHTML = `
+    <div class="row">
+      <span class="pill">Status: ${data.status}</span>
+      <span class="pill">Round: ${data.roundId}</span>
+      <span class="pill">Current X: ${typeof data.currentX === "number" ? data.currentX.toFixed(2) : "-"}</span>
+    </div>
+  `;
+}
+
+async function loadPlayer() {
+  const pid = document.getElementById("playerId").value || selectedPlayerId;
+  selectedPlayerId = pid;
+
+  const json = await get(`/provider/player/${encodeURIComponent(pid)}/history`);
+  const data = unwrap(json);
+  document.getElementById("playerRaw").textContent = pretty(json);
+
+  if (!json.ok) return;
+
+  const balance = data.walletAccount?.balance ?? data.livePlayer?.balance;
+  document.getElementById("selectedBalance").textContent = fmtMoney(balance);
+
+  document.getElementById("playerSummary").innerHTML = `
+    <div class="row">
+      <span class="pill">Player: ${data.playerId}</span>
+      <span class="pill">Balance: ${fmtMoney(balance)}</span>
+      <span class="pill">Wallet tx: ${data.walletTransactions?.length || 0}</span>
+      <span class="pill">Journal: ${data.journalEntries?.length || 0}</span>
+      <span class="pill">Audit: ${data.auditEntries?.length || 0}</span>
+    </div>
+  `;
+
+  const table = document.getElementById("walletTxTable");
+  table.innerHTML = "";
+  for (const tx of (data.walletTransactions || []).slice(0, 10)) {
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td>${tx.type}</td>
+      <td>${fmtMoney(tx.amount)}</td>
+      <td>
+        <div>${tx.id}</div>
+        <div class="muted">${tx.idempotencyKey}</div>
+      </td>
+      <td>${fmtTime(tx.createdAt)}</td>
+    `;
+    table.appendChild(tr);
+  }
+}
+
+async function loadTransaction() {
+  const txId = document.getElementById("txId").value.trim();
+  if (!txId) return;
+  const json = await get(`/provider/transaction/${encodeURIComponent(txId)}`);
+  const data = unwrap(json);
+  document.getElementById("transactionRaw").textContent = pretty(json);
+  document.getElementById("transactionSummary").innerHTML = json.ok
+    ? `<div class="row"><span class="pill">Type: ${data.walletTx?.type || "-"}</span><span class="pill">Amount: ${fmtMoney(data.walletTx?.amount)}</span><span class="pill">Journal: ${data.journalEntries?.length || 0}</span><span class="pill">Audit: ${data.auditEntries?.length || 0}</span></div>`
+    : `<div class="error">${json.errorCode || "ERROR"} - ${json.message || ""}</div>`;
+}
+
+async function loadRoundById() {
+  const roundId = document.getElementById("roundId").value.trim();
+  if (!roundId) return;
+  const json = await get(`/provider/round/${encodeURIComponent(roundId)}`);
+  const data = unwrap(json);
+  document.getElementById("roundLookupRaw").textContent = pretty(json);
+  const round = data.persistedRound || data.liveRound;
+  document.getElementById("roundSummary").innerHTML = json.ok
+    ? `<div class="row"><span class="pill">Status: ${round?.status || "-"}</span><span class="pill">Crash: ${round?.crashPoint || round?.crashX || "-"}</span><span class="pill">Reveal: ${data.persistedReveal ? "yes" : "no"}</span></div>`
+    : `<div class="error">${json.errorCode || "ERROR"} - ${json.message || ""}</div>`;
+}
+
+function fillCurrentRound() {
+  if (!lastRound) return;
+  document.getElementById("cashoutRoundId").value = lastRound.roundId;
+}
+
+async function testBet() {
+  const playerId = document.getElementById("testPlayerId").value.trim();
+  const amount = Number(document.getElementById("testBetAmount").value);
+  const round = lastRound || unwrap(await get(`/api/round?playerId=${encodeURIComponent(playerId)}`));
+  const idempotencyKey = `bet_${round.roundId}_${Date.now()}_${Math.random().toString(16).slice(2)}`;
+
+  const json = await post("/api/bet", { playerId, amount, idempotencyKey });
+  document.getElementById("testBetResult").textContent = pretty(json);
+
+  if (json.ok) {
+    document.getElementById("txId").value = json.data.txId;
+    document.getElementById("roundId").value = json.data.roundId;
+    document.getElementById("cashoutRoundId").value = json.data.roundId;
+  }
+
+  await loadPlayer();
+  await loadRound();
+}
+
+async function testCashout() {
+  const playerId = document.getElementById("cashoutPlayerId").value.trim();
+  const roundId = document.getElementById("cashoutRoundId").value.trim();
+  const idempotencyKey = `cashout:${roundId}:${playerId}`;
+
+  const json = await post("/api/cashout", { playerId, roundId, idempotencyKey });
+  document.getElementById("testCashoutResult").textContent = pretty(json);
+
+  if (json.ok) {
+    document.getElementById("txId").value = json.data.txId;
+    document.getElementById("roundId").value = json.data.roundId;
+  }
+
+  await loadPlayer();
+  await loadRound();
+}
+
+async function refreshAll() {
+  await loadHealth();
+  await loadActivePlayers();
+  await loadRound();
+  await loadPlayer();
+  document.getElementById("refreshBadge").textContent =
+    `🔄 Auto refresh: 1.5s · ${new Date().toLocaleTimeString()}`;
+}
+
+refreshAll();
+setInterval(() => {
+  loadActivePlayers();
+  loadRound();
+  loadPlayer();
+}, 1500);
+</script>
+</body>
+</html>

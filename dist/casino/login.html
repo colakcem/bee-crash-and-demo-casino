@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Esnaf Casino - Giriş</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    :root{--bg:#07090d;--panel:#111821;--panel2:#0b1017;--line:#283241;--text:#f4f0e7;--muted:#9ca8b7;--gold:#e8aa35;--gold2:#ffd66b;--green:#35d48d;--red:#ff5c76}
+    *{box-sizing:border-box;font-family:Inter,Segoe UI,Arial,sans-serif} body{margin:0;min-height:100vh;background:#07090d;color:var(--text);overflow-x:hidden}
+    body:before{content:"";position:fixed;inset:0;background:
+      linear-gradient(90deg,rgba(7,9,13,.30),rgba(7,9,13,.92) 54%,#07090d 100%),
+      radial-gradient(circle at 22% 24%,rgba(232,170,53,.20),transparent 28%),
+      linear-gradient(135deg,#1b130c 0%,#111821 42%,#07090d 100%);z-index:-3}
+    body:after{content:"ESNAF\A  ÇAY 5₺\A  EMİNÖNÜ  →\A  KARAKÖY  →";white-space:pre;position:fixed;left:44px;top:64px;width:46vw;bottom:0;opacity:.18;color:#f5c96d;font-family:Georgia,serif;font-size:54px;line-height:1.55;letter-spacing:4px;background:
+      linear-gradient(120deg,transparent 0 35%,rgba(255,255,255,.08) 35% 36%,transparent 36% 100%);z-index:-2;transform:rotate(-2deg)}
+    .street-lines{position:fixed;left:0;top:0;width:56vw;height:100vh;pointer-events:none;z-index:-1;background:
+      radial-gradient(circle at 14% 84%,rgba(255,214,107,.10),transparent 12%),
+      linear-gradient(160deg,transparent 0 45%,rgba(232,170,53,.14) 45% 46%,transparent 46% 100%)}
+    .street-lines:before{content:"";position:absolute;left:26px;bottom:0;width:55%;height:42%;border-left:2px solid rgba(232,170,53,.18);border-top:2px solid rgba(232,170,53,.18);transform:skewX(-18deg)}
+    .street-lines:after{content:"🐈";position:absolute;left:62px;bottom:38px;font-size:52px;filter:grayscale(1);opacity:.42}
+    .page{min-height:100vh;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;padding:44px clamp(24px,5vw,80px)}
+    .brand-panel{max-width:620px}.logo-main{height:82px;max-width:360px;object-fit:contain;margin-bottom:30px;filter:drop-shadow(0 12px 24px rgba(0,0,0,.55))}
+    .eyebrow{color:var(--gold2);font-weight:900;letter-spacing:4px;text-transform:uppercase;font-size:12px}.brand-panel h1{font-family:Georgia,serif;font-size:68px;line-height:.95;margin:14px 0 18px}.brand-panel h1 span{color:var(--gold2)}
+    .brand-panel p{color:#c2c8d1;font-size:18px;line-height:1.7;max-width:540px}.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}.chip{padding:10px 13px;border:1px solid rgba(232,170,53,.28);background:rgba(17,24,33,.66);border-radius:999px;color:#f2cf82;font-weight:800;font-size:13px}
+    .card{width:100%;max-width:430px;justify-self:center;background:linear-gradient(180deg,rgba(20,28,39,.92),rgba(8,12,18,.94));border:1px solid rgba(232,170,53,.25);border-radius:26px;padding:28px;box-shadow:0 30px 90px rgba(0,0,0,.56),inset 0 1px 0 rgba(255,255,255,.06)}
+    .card-head{text-align:center;margin-bottom:20px}.card-head img{height:66px;max-width:280px;object-fit:contain}.card-head p{margin:8px 0 0;color:var(--muted)}
+    .tabs{display:flex;gap:8px;margin:20px 0}.tabs button{flex:1;padding:12px;border:1px solid var(--line);border-radius:14px;background:#0b1017;color:var(--muted);font-weight:900;cursor:pointer}.tabs button.active{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#16100a;border-color:transparent}
+    .form{display:none}.form.active{display:block}.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}label{display:block;margin:12px 0 6px;color:#cbd3dd;font-size:13px;font-weight:800}input,select,textarea{width:100%;padding:13px;border-radius:13px;border:1px solid var(--line);background:#080d13;color:#fff;outline:none}textarea{min-height:76px;resize:vertical}.primary-btn{width:100%;margin-top:18px;padding:15px;border:0;border-radius:14px;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#111;font-weight:950;cursor:pointer;font-size:15px}.message{margin-top:14px;padding:12px;border-radius:12px;display:none;font-size:14px;line-height:1.5}.message.success{display:block;background:rgba(53,212,141,.12);border:1px solid rgba(53,212,141,.35);color:#8df1bd}.message.error{display:block;background:rgba(255,92,118,.12);border:1px solid rgba(255,92,118,.35);color:#ff9cad}.mock-code{margin-top:12px;padding:12px;background:#080d13;border:1px dashed var(--gold);border-radius:12px;color:var(--gold2);display:none;font-weight:900}
+    @media(max-width:920px){.page{grid-template-columns:1fr;padding:26px}.brand-panel h1{font-size:46px}.card{max-width:100%}body:after,.street-lines{display:none}.row{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <div class="street-lines"></div>
+  <div class="page">
+    <section class="brand-panel">
+      <img class="logo-main" src="./assets/esnaf-casino-logo.png" alt="Esnaf Casino" />
+      <div class="eyebrow">Eminönü ruhu · modern casino altyapısı</div>
+      <h1>Mahallenin <span>premium</span> oyun lobisi</h1>
+      <p>Esnaf Casino demo platformu: üyelik, OTP giriş, bakiye, yatırım/çekim talepleri ve Bee Crash provider launch akışı.</p>
+      <div class="chips"><span class="chip">☕ Çay sıcak</span><span class="chip">🐈 Sokak kedisi onaylı</span><span class="chip">🔐 Token korumalı giriş</span></div>
+    </section>
+    <section class="card">
+      <div class="card-head"><img src="./assets/esnaf-casino-logo.png" alt="Esnaf Casino"><p>Devam etmek için giriş yap veya hesap oluştur.</p></div>
+      <div class="tabs"><button id="loginTab" class="active">Giriş Yap</button><button id="registerTab">Kayıt Ol</button></div>
+      <div id="loginForm" class="form active">
+        <label>Email</label><input id="loginEmail" type="email" placeholder="ornek@mail.com" />
+        <label>Şifre</label><input id="loginPassword" type="password" placeholder="Şifren" />
+        <button class="primary-btn" id="startLoginBtn">Giriş Kodunu Gönder</button>
+        <div id="loginOtpArea" style="display:none;"><label>Mail OTP Kodu</label><input id="loginOtpCode" type="text" placeholder="6 haneli kod" /><button class="primary-btn" id="completeLoginBtn">Girişi Tamamla</button></div>
+        <div id="loginMockCode" class="mock-code"></div><div id="loginMessage" class="message"></div>
+      </div>
+      <div id="registerForm" class="form">
+        <div class="row"><div><label>Ad</label><input id="firstName" type="text" /></div><div><label>Soyad</label><input id="lastName" type="text" /></div></div>
+        <label>Email</label><input id="registerEmail" type="email" />
+        <label>Telefon</label><input id="phone" type="text" />
+        <div class="row"><div><label>Doğum Tarihi</label><input id="birthDate" type="date" /></div><div><label>Cinsiyet</label><select id="gender"><option value="">Seç</option><option value="male">Erkek</option><option value="female">Kadın</option><option value="other">Diğer</option></select></div></div>
+        <label>Ülke</label><input id="country" type="text" value="Türkiye" />
+        <label>Adres</label><textarea id="address"></textarea>
+        <label>Şifre</label><input id="registerPassword" type="password" />
+        <button class="primary-btn" id="registerBtn">Kayıt Ol</button>
+        <div id="verifyArea" style="display:none;"><label>Email Doğrulama Kodu</label><input id="verificationCode" type="text" placeholder="6 haneli kod" /><button class="primary-btn" id="verifyBtn">Hesabı Aktif Et</button></div>
+        <div id="registerMockCode" class="mock-code"></div><div id="registerMessage" class="message"></div>
+      </div>
+    </section>
+  </div>
+  <script src="./js/storage.js"></script><script src="./js/auth.js"></script>
+  <script>
+    const loginTab=document.getElementById("loginTab"),registerTab=document.getElementById("registerTab"),loginForm=document.getElementById("loginForm"),registerForm=document.getElementById("registerForm"),loginMessage=document.getElementById("loginMessage"),registerMessage=document.getElementById("registerMessage");let pendingVerificationEmail=null,pendingLoginEmail=null;
+    function showMessage(element,type,text){element.className=`message ${type}`;element.textContent=text}function switchTab(tab){if(tab==="login"){loginTab.classList.add("active");registerTab.classList.remove("active");loginForm.classList.add("active");registerForm.classList.remove("active")}else{registerTab.classList.add("active");loginTab.classList.remove("active");registerForm.classList.add("active");loginForm.classList.remove("active")}}
+    loginTab.addEventListener("click",()=>switchTab("login"));registerTab.addEventListener("click",()=>switchTab("register"));
+    document.getElementById("registerBtn").addEventListener("click",()=>{try{const formData={firstName:document.getElementById("firstName").value.trim(),lastName:document.getElementById("lastName").value.trim(),email:document.getElementById("registerEmail").value.trim(),phone:document.getElementById("phone").value.trim(),birthDate:document.getElementById("birthDate").value,gender:document.getElementById("gender").value,country:document.getElementById("country").value.trim(),address:document.getElementById("address").value.trim(),password:document.getElementById("registerPassword").value};if(!formData.firstName||!formData.lastName||!formData.email||!formData.birthDate||!formData.password)throw new Error("Ad, soyad, email, doğum tarihi ve şifre zorunludur.");const user=registerUser(formData);pendingVerificationEmail=user.email;document.getElementById("verifyArea").style.display="block";document.getElementById("registerMockCode").style.display="block";document.getElementById("registerMockCode").textContent=`Demo email doğrulama kodu: ${user.emailVerificationCode}`;showMessage(registerMessage,"success","Kayıt oluşturuldu. Hesabı aktif etmek için doğrulama kodunu gir.")}catch(error){showMessage(registerMessage,"error",error.message)}});
+    document.getElementById("verifyBtn").addEventListener("click",()=>{try{const code=document.getElementById("verificationCode").value.trim();if(!pendingVerificationEmail)throw new Error("Doğrulanacak email bulunamadı.");const user=verifyEmail(pendingVerificationEmail,code);showMessage(registerMessage,"success",`Hesap aktif edildi. Artık giriş yapabilirsin. User ID: ${user.userId}`);document.getElementById("registerMockCode").style.display="none";document.getElementById("verifyArea").style.display="none";setTimeout(()=>switchTab("login"),800)}catch(error){showMessage(registerMessage,"error",error.message)}});
+    document.getElementById("startLoginBtn").addEventListener("click",()=>{try{const email=document.getElementById("loginEmail").value.trim();const password=document.getElementById("loginPassword").value;const result=startLogin(email,password);pendingLoginEmail=result.user.email;document.getElementById("loginOtpArea").style.display="block";document.getElementById("loginMockCode").style.display="block";document.getElementById("loginMockCode").textContent=`Demo login OTP kodu: ${result.loginOtpCode}`;showMessage(loginMessage,"success","Login OTP kodu oluşturuldu. Kodu girerek girişini tamamla.")}catch(error){showMessage(loginMessage,"error",error.message)}});
+    document.getElementById("completeLoginBtn").addEventListener("click",()=>{try{const otpCode=document.getElementById("loginOtpCode").value.trim();if(!pendingLoginEmail)throw new Error("Login işlemi başlatılmadı.");completeLogin(pendingLoginEmail,otpCode);showMessage(loginMessage,"success","Giriş başarılı. Casino lobisine yönlendiriliyorsun.");setTimeout(()=>{window.location.href="./casino.html"},700)}catch(error){showMessage(loginMessage,"error",error.message)}});
+  </script>
+</body>
+</html>

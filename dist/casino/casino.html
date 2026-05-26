@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8"/><title>Esnaf Casino - Lobi</title><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<style>
+:root{--bg:#07090d;--panel:#121a24;--panel2:#0b1017;--soft:#182332;--line:#263446;--text:#f4f0e7;--muted:#97a4b4;--gold:#e7a936;--gold2:#ffd66b;--green:#32d48f;--red:#ff5d73;--blue:#45a3ff}
+*{box-sizing:border-box;font-family:Inter,Segoe UI,Arial,sans-serif}body{margin:0;min-height:100vh;background:#07090d;color:var(--text)}button{border:0;border-radius:13px;padding:11px 15px;font-weight:950;cursor:pointer}input,select{width:100%;padding:13px;border-radius:13px;border:1px solid var(--line);background:#080d13;color:var(--text);outline:none}label{display:block;margin:12px 0 6px;color:#c8d0da;font-size:13px;font-weight:800}
+.app{display:grid;grid-template-columns:280px 1fr;min-height:100vh}.sidebar{position:sticky;top:0;height:100vh;background:linear-gradient(180deg,#0d131b,#07090d);border-right:1px solid rgba(232,169,54,.16);padding:18px;overflow:hidden}.sidebar:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 20% 20%,rgba(232,169,54,.14),transparent 34%);pointer-events:none}.brand{position:relative;display:flex;align-items:center;margin-bottom:28px}.brand img{height:48px;max-width:210px;object-fit:contain;filter:drop-shadow(0 12px 20px rgba(0,0,0,.5))}.nav{position:relative;display:grid;gap:8px}.nav a,.nav button{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--muted);background:transparent;text-align:left;padding:13px 14px;border-radius:14px}.nav a.active,.nav a:hover,.nav button:hover{background:rgba(255,255,255,.06);color:#fff}.nav small{margin-left:auto;color:var(--gold2)}.side-scene{position:absolute;left:18px;right:18px;bottom:18px;height:210px;border:1px solid rgba(232,169,54,.18);border-radius:24px;background:linear-gradient(160deg,rgba(232,169,54,.16),rgba(18,26,36,.8)),radial-gradient(circle at 18% 78%,rgba(255,214,107,.12),transparent 28%);padding:18px;display:flex;flex-direction:column;justify-content:end;overflow:hidden}.side-scene:before{content:"ESNAF\A ÇAY 5₺\A EMİNÖNÜ";white-space:pre;position:absolute;top:16px;left:18px;color:rgba(255,214,107,.22);font-family:Georgia,serif;font-size:26px;font-weight:900;line-height:1.35}.side-scene:after{content:"☕  🐈";position:absolute;right:18px;bottom:18px;font-size:34px;opacity:.55}.side-scene b{position:relative;font-family:Georgia,serif;color:var(--gold2);font-size:20px}.side-scene span{position:relative;color:var(--muted);font-size:13px;margin-top:6px}
+.main{padding:22px;max-width:1360px;width:100%;margin:0 auto}.topbar{height:64px;display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}.top-left h2{margin:0;font-size:25px}.top-left p{margin:4px 0 0;color:var(--muted)}.userbox{display:flex;align-items:center;gap:12px}.balance{background:linear-gradient(135deg,rgba(50,212,143,.16),rgba(18,26,36,.9));border:1px solid rgba(50,212,143,.32);padding:11px 15px;border-radius:999px;color:#91ffc7;font-weight:950}.profile-mini{background:#111923;border:1px solid var(--line);border-radius:999px;padding:8px 12px;color:#d7dee8}
+.card{background:linear-gradient(180deg,rgba(20,29,40,.96),rgba(12,17,25,.96));border:1px solid rgba(255,255,255,.08);border-radius:22px;padding:20px;box-shadow:0 20px 55px rgba(0,0,0,.22)}.hero{position:relative;display:grid;grid-template-columns:1.25fr .85fr;gap:18px;margin-bottom:18px}.hero-main{min-height:310px;background:linear-gradient(90deg,rgba(12,17,25,.84),rgba(12,17,25,.95)),radial-gradient(circle at 22% 32%,rgba(232,169,54,.22),transparent 32%),linear-gradient(135deg,#21160d,#111923 60%,#07090d);overflow:hidden}.hero-main:before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 0 58%,rgba(232,169,54,.08) 58% 59%,transparent 59% 100%);pointer-events:none}.hero-main h1{font-family:Georgia,serif;font-size:52px;line-height:1;margin:0 0 14px}.hero-main h1 span{color:var(--gold2)}.hero-copy{max-width:640px;color:#c5ced8;line-height:1.65}.chips{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}.chip{padding:9px 12px;border-radius:999px;border:1px solid rgba(232,169,54,.25);background:rgba(232,169,54,.08);color:#f4cf7b;font-weight:850;font-size:13px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.primary{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#111}.secondary{background:#1a2431;color:#fff;border:1px solid var(--line)}.danger{background:rgba(255,93,115,.13);color:#ff9dac;border:1px solid rgba(255,93,115,.34)}
+.game-card{background:linear-gradient(160deg,rgba(232,169,54,.16),rgba(18,26,36,.98));display:flex;flex-direction:column;justify-content:space-between}.game-card h2{font-size:30px;margin:0 0 8px}.game-card .bee{font-size:62px;filter:drop-shadow(0 10px 18px rgba(0,0,0,.4));margin-bottom:12px}.muted{color:var(--muted);line-height:1.55}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.metric-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}.metric{padding:18px;border-radius:20px;background:#0d141d;border:1px solid var(--line)}.metric span{color:var(--muted);font-size:12px;font-weight:850}.metric b{display:block;margin-top:8px;font-size:22px}.green{color:var(--green)}.gold{color:var(--gold2)}.red{color:var(--red)}.info{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}.info span{display:block;color:var(--muted);font-size:12px}.info b{word-break:break-all}.section{margin-top:18px}.section-title{margin:0 0 14px}table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:13px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--muted);font-weight:800}.pending{color:var(--gold2)}.approved{color:var(--green)}.rejected{color:var(--red)}.message{margin-top:12px;padding:12px;border-radius:12px;display:none}.message.success{display:block;background:rgba(50,212,143,.12);border:1px solid rgba(50,212,143,.35);color:#91ffc7}.message.error{display:block;background:rgba(255,93,115,.12);border:1px solid rgba(255,93,115,.35);color:#ff9dac}.table-wrap{overflow:auto}
+@media(max-width:1050px){.app{grid-template-columns:1fr}.sidebar{height:auto;position:relative}.side-scene{display:none}.hero,.grid,.metric-grid{grid-template-columns:1fr}.topbar{height:auto;align-items:flex-start;flex-direction:column;gap:12px}.hero-main h1{font-size:38px}}
+</style></head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand"><img src="./assets/esnaf-casino-logo.png" alt="Esnaf Casino" /></div>
+  <nav class="nav"><a class="active" href="./casino.html">🏠 Lobi</a><a href="#deposit">💳 Para Yatır <small>Talep</small></a><a href="#withdraw">🏦 Para Çek</a><a href="#history">📜 İşlem Geçmişi</a><button id="logoutBtn">🚪 Çıkış Yap</button></nav>
+  <div class="side-scene"><b>Mahalle lobisi</b><span>Modern provider altyapısı, esnaf sıcaklığı.</span></div>
+</aside>
+<main class="main">
+  <div class="topbar"><div class="top-left"><h2>Hoş geldin, <span id="topUserName">User</span></h2><p>Esnaf Casino oyuncu alanı</p></div><div class="userbox"><div class="balance" id="topBalance">0.00 EUR</div><div class="profile-mini" id="profileStatus">-</div></div></div>
+  <div class="metric-grid"><div class="metric"><span>Kullanılabilir Bakiye</span><b class="green" id="balanceMain">0.00 EUR</b></div><div class="metric"><span>Bekleyen Yatırım</span><b class="gold" id="pendingDepositsTotal">0.00 EUR</b></div><div class="metric"><span>Bekleyen Çekim</span><b class="red" id="pendingWithdrawalsTotal">0.00 EUR</b></div><div class="metric"><span>Provider Session</span><b class="gold">Aktif</b></div></div>
+  <div class="hero">
+    <section class="card hero-main"><h1>Esnaf usulü <span>premium</span> casino deneyimi</h1><p class="hero-copy">Bakiyeni yönet, yatırım/çekim talebi oluştur ve Bee Crash oyununa güvenli provider launch token ile gir. Direkt oyun linki yerine casino oturumu zorunludur.</p><div class="chips"><span class="chip">☕ Çaylar bizden</span><span class="chip">🐈 Mahalle konsepti</span><span class="chip">🔐 Token korumalı oyun</span><span class="chip">💰 Wallet senkron</span></div><div class="actions"><button class="primary" id="playBeeCrashBtn">Bee Crash Oyna</button><button class="secondary" id="refreshBtn">Bilgileri Yenile</button><button class="danger" id="clearDemoBtn">Demo Verilerini Sıfırla</button></div></section>
+    <section class="card game-card"><div><div class="bee">🐝</div><h2>Bee Crash</h2><p class="muted">Casino oturumun provider tarafından doğrulanır. Bet ve cashout hareketleri cüzdanına yansır.</p></div><button class="primary" id="playBeeCrashBtn2">Oyuna Gir</button></section>
+  </div>
+  <div class="grid">
+    <section class="card"><h2 class="section-title">Profil</h2><div class="info"><span>User ID</span><b id="profileUserId">-</b></div><div class="info"><span>Login ID</span><b id="profileLoginId">-</b></div><div class="info"><span>Email</span><b id="profileEmail">-</b></div><div class="info"><span>Son Giriş</span><b id="profileLastLogin">-</b></div></section>
+    <section class="card" id="deposit"><h2 class="section-title">Para Yatır</h2><label>Yöntem</label><select id="depositMethod"><option value="bank_transfer">Banka Havalesi</option><option value="credit_card">Kredi Kartı</option><option value="crypto_usdt">Kripto USDT</option><option value="manual_test">Manuel Test Deposit</option></select><label>Tutar</label><input id="depositAmount" type="number" min="1" placeholder="1000"><button class="primary" style="width:100%;margin-top:14px" id="createDepositBtn">Yatırım Talebi Oluştur</button><div id="depositMessage" class="message"></div></section>
+    <section class="card" id="withdraw"><h2 class="section-title">Para Çek</h2><label>Yöntem</label><select id="withdrawMethod"><option value="bank_transfer">Banka Havalesi</option><option value="crypto_usdt">Kripto USDT</option><option value="manual_test">Manuel Test Withdraw</option></select><label>Tutar</label><input id="withdrawAmount" type="number" min="1" placeholder="250"><label>Hesap / Cüzdan</label><input id="withdrawTarget" placeholder="IBAN veya USDT adresi"><button class="primary" style="width:100%;margin-top:14px" id="createWithdrawBtn">Çekim Talebi Oluştur</button><div id="withdrawMessage" class="message"></div></section>
+  </div>
+  <section class="card section" id="history"><h2>Son Yatırım Talepleri</h2><div class="table-wrap"><table><thead><tr><th>Tarih</th><th>Yöntem</th><th>Tutar</th><th>Durum</th><th>ID</th></tr></thead><tbody id="depositTableBody"></tbody></table></div></section>
+  <section class="card section"><h2>Son Çekim Talepleri</h2><div class="table-wrap"><table><thead><tr><th>Tarih</th><th>Yöntem</th><th>Tutar</th><th>Hedef</th><th>Durum</th><th>ID</th></tr></thead><tbody id="withdrawTableBody"></tbody></table></div></section>
+</main></div>
+<script src="./js/storage.js"></script>
+<script>
+const DEPOSIT_KEY="casino_deposits_v1";
+let currentUser=null,currentSession=null;
+function fmt(a,c="EUR"){return Number(a||0).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" "+c}
+function read(k){try{return JSON.parse(localStorage.getItem(k))||[]}catch{return[]}}
+function write(k,v){localStorage.setItem(k,JSON.stringify(v))}
+function show(e,t,txt){e.className=`message ${t}`;e.textContent=txt}
+function statusCls(s){return s==="approved"?"approved":s==="rejected"?"rejected":"pending"}
+function safe(v){return String(v??"-").replace(/[<>&"]/g,m=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[m]))}
+
+async function fetchServerWallet(user){
+  const res=await fetch(`${CASINO_API_BASE}/api/wallet/player/${encodeURIComponent(user.userId)}?currency=${encodeURIComponent(user.currency||"EUR")}`);
+  const json=await res.json().catch(()=>({}));
+  if(!res.ok||!json.ok) throw new Error(json.message||json.errorCode||"Wallet okunamadı");
+  return json.data;
+}
+
+function getCurrentUser(){
+  currentSession=getCurrentSession();
+  if(!currentSession){location.href="./login.html";return null}
+  const me=getMe();
+  if(!me){clearCurrentSession();location.href="./login.html";return null}
+  return me;
+}
+
+async function renderUser(){
+  currentUser=getCurrentUser();
+  if(!currentUser)return;
+  try{
+    const w=await fetchServerWallet(currentUser);
+    currentUser.balance=Number(w.balance||0);
+  }catch(e){console.warn("server_wallet_sync_failed",e)}
+  const full=`${currentUser.firstName||""} ${currentUser.lastName||""}`.trim()||currentUser.email;
+  document.getElementById("topUserName").textContent=full;
+  document.getElementById("topBalance").textContent=fmt(currentUser.balance,currentUser.currency);
+  document.getElementById("profileStatus").textContent=currentUser.status;
+  document.getElementById("profileUserId").textContent=currentUser.userId;
+  document.getElementById("profileLoginId").textContent=currentUser.loginId;
+  document.getElementById("profileEmail").textContent=currentUser.email;
+  document.getElementById("profileLastLogin").textContent=currentUser.lastLoginAt?new Date(currentUser.lastLoginAt).toLocaleString("tr-TR"):"-";
+  document.getElementById("balanceMain").textContent=fmt(currentUser.balance,currentUser.currency);
+  renderDeposits();
+  renderWithdrawals();
+}
+
+function fetchMyDeposits(){
+  try{
+    const data=apiGetSync("/api/admin/deposits");
+    return (data.deposits||[]).filter(d=>d.userId===currentUser.userId);
+  }catch(e){
+    console.warn("deposits_fetch_failed",e);
+    return [];
+  }
+}
+
+function renderDeposits(){
+  const list=fetchMyDeposits().sort((a,b)=>new Date(b.createdAt)-new Date(a.createdAt));
+  document.getElementById("pendingDepositsTotal").textContent=fmt(list.filter(d=>d.status==="pending").reduce((s,d)=>s+Number(d.amount),0),currentUser.currency);
+  document.getElementById("depositTableBody").innerHTML=list.map(d=>`<tr><td>${new Date(d.createdAt).toLocaleString("tr-TR")}</td><td>${safe(d.method)}</td><td>${fmt(d.amount,d.currency)}</td><td class="${statusCls(d.status)}">${safe(d.status)}</td><td>${safe(d.depositId)}</td></tr>`).join("")||`<tr><td colspan="5" class="muted">Henüz yatırım talebi yok.</td></tr>`;
+}
+
+function fetchMyWithdrawals(){
+  try{
+    const data=apiGetSync("/api/admin/withdrawals");
+    return (data.withdrawals||[]).filter(w=>w.userId===currentUser.userId);
+  }catch(e){
+    console.warn("withdrawals_fetch_failed",e);
+    return [];
+  }
+}
+
+function renderWithdrawals(){
+  const list=fetchMyWithdrawals();
+  document.getElementById("pendingWithdrawalsTotal").textContent=fmt(list.filter(w=>w.status==="pending").reduce((s,w)=>s+Number(w.amount),0),currentUser.currency);
+  document.getElementById("withdrawTableBody").innerHTML=list.map(w=>`<tr><td>${new Date(w.createdAt).toLocaleString("tr-TR")}</td><td>${safe(w.method)}</td><td>${fmt(w.amount,w.currency)}</td><td>${safe(w.target)}</td><td class="${statusCls(w.status)}">${safe(w.status)}</td><td>${safe(w.withdrawalId)}</td></tr>`).join("")||`<tr><td colspan="6" class="muted">Henüz çekim talebi yok.</td></tr>`;
+}
+
+function createDepositRequest(){
+  const amount=Number(document.getElementById("depositAmount").value),method=document.getElementById("depositMethod").value,msg=document.getElementById("depositMessage");
+  try{
+    if(!amount||amount<=0)throw new Error("Geçerli bir yatırım tutarı gir.");
+    const data=apiPostSync("/api/casino/deposits",{method,amount});
+    const d=data.deposit;
+    document.getElementById("depositAmount").value="";
+    show(msg,"success",`Yatırım talebi backend'e kaydedildi. ID: ${d.depositId}`);
+    renderDeposits();
+  }catch(e){show(msg,"error",e.message)}
+}
+
+function createWithdrawRequest(){
+  const amount=Number(document.getElementById("withdrawAmount").value),method=document.getElementById("withdrawMethod").value,target=document.getElementById("withdrawTarget").value.trim(),msg=document.getElementById("withdrawMessage");
+  try{
+    if(!amount||amount<=0)throw new Error("Geçerli çekim tutarı gir.");
+    if(amount>Number(currentUser.balance||0))throw new Error("Yetersiz bakiye.");
+    if(!target)throw new Error("IBAN veya cüzdan bilgisi gir.");
+    const data=apiPostSync("/api/casino/withdrawals",{method,amount,target});
+    const w=data.withdrawal;
+    document.getElementById("withdrawAmount").value="";
+    document.getElementById("withdrawTarget").value="";
+    show(msg,"success",`Çekim talebi backend'e kaydedildi. ID: ${w.withdrawalId}`);
+    renderWithdrawals();
+  }catch(e){show(msg,"error",e.message)}
+}
+
+async function goToBeeCrash(){
+  try{
+    const response=await fetch(`${CASINO_API_BASE}/api/launch/create`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({userId:currentUser.userId,loginId:currentUser.loginId,email:currentUser.email,currency:currentUser.currency,operatorId:"bee-casino-demo"})});
+    const result=await response.json();
+    if(!response.ok||!result.ok)throw new Error(result.error||"Provider launch oluşturulamadı.");
+    localStorage.setItem("casino_last_launch_v1",JSON.stringify({launchToken:result.data.launchToken,providerSession:result.data.session,gameUrl:result.data.gameUrl,userId:currentUser.userId,loginId:currentUser.loginId,email:currentUser.email,currency:currentUser.currency,balance:Number(currentUser.balance||0),createdAt:new Date().toISOString()}));
+    location.href=`..${result.data.gameUrl}`;
+  }catch(e){alert("Bee Crash başlatılamadı: "+e.message)}
+}
+
+document.getElementById("createDepositBtn").addEventListener("click",createDepositRequest);
+document.getElementById("createWithdrawBtn").addEventListener("click",createWithdrawRequest);
+document.getElementById("refreshBtn").addEventListener("click",renderUser);
+document.getElementById("playBeeCrashBtn").addEventListener("click",goToBeeCrash);
+document.getElementById("playBeeCrashBtn2").addEventListener("click",goToBeeCrash);
+document.getElementById("logoutBtn").addEventListener("click",()=>{clearCurrentSession();location.href="./login.html"});
+document.getElementById("clearDemoBtn").addEventListener("click",()=>{if(!confirm("Sadece bu tarayıcıdaki demo oturumu temizlensin mi? Server datası silinmez."))return;["casino_current_session_v1","casino_current_session_v2","casino_pending_login_v2","casino_last_launch_v1"].forEach(k=>localStorage.removeItem(k));sessionStorage.removeItem("casino_pending_login_v2");location.href="./login.html"});
+renderUser();
+</script></body></html>
