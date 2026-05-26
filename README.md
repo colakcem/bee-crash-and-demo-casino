@@ -51,3 +51,6 @@ npm start
 Notes:
 
 Environment variables and local database files are intentionally excluded from the repository.
+
+http://178.105.34.156/casino/admin-login.html (admin@esnafcasino.com - admin123)
+http://178.105.34.156/casino/login.html
