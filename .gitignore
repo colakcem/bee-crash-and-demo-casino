@@ -1,0 +1,12 @@
+node_modules/
+dist/
+server/node_modules/
+server/dist/
+
+server/data/*.json
+server/data/*.log
+
+.env
+server/.env
+
+*.log
